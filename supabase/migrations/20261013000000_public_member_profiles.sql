@@ -9,7 +9,7 @@ returns table (
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   select p.id, p.full_name, p.role::text
   from public.profiles p

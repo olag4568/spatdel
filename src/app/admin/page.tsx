@@ -308,8 +308,9 @@ export default function AdminDashboard() {
       );
     } else {
       const applicationRows = (applicationsResult.data || []) as ChairmanApplication[];
-      const applicantById = new Map(
-        (allUsers || []).map((item) => [item.id, item])
+      const adminUsers = (allUsers || []) as Profile[];
+      const applicantById = new Map<string, Profile>(
+        adminUsers.map((item): [string, Profile] => [item.id, item])
       );
       setChairmanApplications(applicationRows.map((application) => ({
         ...application,

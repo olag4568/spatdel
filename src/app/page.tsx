@@ -853,13 +853,13 @@ export default function Home() {
     if (spinning) return;
 
     if (!user) {
-      setRewardError("Sign in with a tenant account to use your one-time spin.");
+      setRewardError("Sign in to use your one-time spin.");
       router.push("/login?next=/#spin");
       return;
     }
 
     if (userRole !== "tenant") {
-      setRewardError("Only tenant accounts can claim this reward.");
+      setRewardError("This account is not eligible to claim this reward.");
       return;
     }
 
@@ -1691,7 +1691,7 @@ export default function Home() {
             </h2>
 
             <p className="mt-3 text-sm leading-6 text-[#71808a] sm:text-base">
-              Spin once in your lifetime to win a direct naira discount. Your reward is saved to your tenant account and reduces every available house's displayed price.
+              Spin once in your lifetime to win a direct naira discount. Your reward is saved to your account and reduces every available house's displayed price.
             </p>
           </div>
 
@@ -1825,7 +1825,7 @@ export default function Home() {
               </div>
 
               <p className="mt-7 text-center text-[10px] text-[#71808a]">
-                One spin per tenant account for life. No daily reset.
+                One spin per account for life. No daily reset.
               </p>
               {rewardError && (
                 <p role="alert" className="mt-3 max-w-xs text-center text-xs font-semibold text-red-600">
@@ -1851,7 +1851,7 @@ export default function Home() {
                 </p>
                 <p className="mt-2 text-xs leading-5 text-[#71808a]">
                   {rewardAmount !== null
-                    ? "This discount is applied to every available house's displayed price while you're signed in as a tenant."
+                    ? "This discount is applied to every available house's displayed price while you're signed in."
                     : "Spin once to unlock a discount that stays on your account for life."}
                 </p>
                 {rewardSpunAt && (
@@ -1867,7 +1867,7 @@ export default function Home() {
               <div className="mt-8 rounded-xl border border-[#102f46]/10 bg-white p-5">
                 <h3 className="text-sm font-black">How it works</h3>
                 <ol className="mt-3 list-decimal space-y-2 pl-5 text-xs leading-5 text-[#71808a]">
-                  <li>Spin once using your tenant account.</li>
+                  <li>Spin once using your account.</li>
                   <li>Your naira discount is saved permanently.</li>
                   <li>The discount appears on every available house's displayed price.</li>
                 </ol>

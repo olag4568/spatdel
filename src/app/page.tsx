@@ -988,42 +988,6 @@ export default function Home() {
     ).toUpperCase();
   }
 
-  function getRoleLabel() {
-    if (roleLoading) {
-      return "Loading...";
-    }
-
-    if (!userRole) {
-      return "Guest";
-    }
-
-    if (userRole === "admin") {
-      return "Admin";
-    }
-
-    if (userRole === "landlord") {
-      return "Landlord";
-    }
-
-    if (userRole === "chairman") {
-      return "Approved Chairman";
-    }
-
-    if (chairmanApplicationStatus === "pending") {
-      return "Chairman Application Pending";
-    }
-
-    if (chairmanApplicationStatus === "rejected") {
-      return "Chairman Application Rejected";
-    }
-
-    if (userRole === "agent") {
-      return "Agent";
-    }
-
-    return "Tenant";
-  }
-
   function isPropertySaved(
     propertyId: string
   ) {
@@ -1198,9 +1162,6 @@ export default function Home() {
                       {getUserName()}
                     </p>
 
-                    <p className="text-[8px] font-semibold text-[#087b62]">
-                      {getRoleLabel()}
-                    </p>
                   </div>
                 </button>
 
@@ -1215,9 +1176,6 @@ export default function Home() {
                         {user.email}
                       </p>
 
-                      <span className="mt-2 inline-block rounded bg-[#e4f5ee] px-2 py-1 text-[8px] font-black uppercase text-[#087b62]">
-                        {getRoleLabel()}
-                      </span>
                     </div>
 
                     <button
@@ -1383,9 +1341,6 @@ export default function Home() {
                           {getUserName()}
                         </p>
 
-                        <p className="text-[9px] text-[#087b62]">
-                          {getRoleLabel()}
-                        </p>
                       </div>
                     </div>
                   </div>

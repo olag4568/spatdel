@@ -187,7 +187,7 @@ export default function AdminDashboard() {
     const { data: adminProfile, error: profileError } =
       await supabase
         .from("profiles")
-        .select("id, full_name, email, role, created_at")
+        .select("id, full_name, role, created_at")
         .eq("id", user.id)
         .single();
 
@@ -201,15 +201,13 @@ export default function AdminDashboard() {
       return;
     }
 
-    setProfile(adminProfile);
+    setProfile({ ...adminProfile, email: user.email ?? null });
 
     setLoadingUsers(true);
 
-    const { data: allUsers, error: usersError } =
-      await supabase
-        .from("profiles")
-        .select("id, full_name, email, role, created_at")
-        .order("created_at", { ascending: false });
+    const { data: allUsers, error: usersError } = await supabase.rpc(
+      "spatdel_admin_get_profiles"
+    );
 
     if (usersError) {
       setError(
@@ -223,13 +221,9 @@ export default function AdminDashboard() {
 
     setLoadingProperties(true);
 
-    const { data: propertyData, error: propertyError } =
-      await supabase
-        .from("properties")
-        .select(
-          "id, title, price, beds, baths, sqm, image, images, flood, power, verified, approval_status, submitted_by, reviewed_by, reviewed_at, review_note, location, type, listing_purpose, flood_risk, power_hours, description, created_at"
-        )
-        .order("created_at", { ascending: false });
+    const { data: propertyData, error: propertyError } = await supabase.rpc(
+      "spatdel_admin_get_properties"
+    );
 
     if (propertyError) {
       setError((current) =>
@@ -366,10 +360,10 @@ export default function AdminDashboard() {
     setSuccess("");
     setUpdatingRoleId(userId);
 
-    const { error: updateError } = await supabase
-      .from("profiles")
-      .update({ role: newRole })
-      .eq("id", userId);
+    const { error: updateError } = await supabase.rpc(
+      "spatdel_admin_update_user_role",
+      { target_user_id: userId, new_role: newRole }
+    );
 
     if (updateError) {
       setError(
@@ -604,10 +598,10 @@ export default function AdminDashboard() {
     }
 
     if (decision === "approved") {
-      const { error: roleError } = await supabase
-        .from("profiles")
-        .update({ role: "chairman" })
-        .eq("id", application.user_id);
+      const { error: roleError } = await supabase.rpc(
+        "spatdel_admin_update_user_role",
+        { target_user_id: application.user_id, new_role: "chairman" }
+      );
       if (roleError) {
         setError(`Application was approved, but the chairman role could not be granted: ${roleError.message}`);
         setReviewingApplicationId(null);

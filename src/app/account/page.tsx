@@ -604,7 +604,7 @@ export default function AccountPage() {
       case "landlord":
         return "Landlord";
       default:
-        return "Tenant";
+        return "Free Member";
     }
   }
 

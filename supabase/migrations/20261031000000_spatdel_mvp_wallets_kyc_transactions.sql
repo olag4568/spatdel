@@ -10,7 +10,7 @@ returns boolean
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   select exists (
     select 1 from public.profiles p
@@ -172,7 +172,7 @@ create or replace function public.spatdel_create_wallet_for_profile()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 begin
   insert into public.spatdel_wallets (user_id)
@@ -196,7 +196,7 @@ for each row execute function public.spatdel_create_wallet_for_profile();
 create or replace function public.spatdel_prevent_wallet_ledger_mutation()
 returns trigger
 language plpgsql
-set search_path = public
+set search_path = ''
 as $$
 begin
   raise exception 'Wallet ledger entries are immutable. Add a correcting entry instead.';

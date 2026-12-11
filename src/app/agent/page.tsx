@@ -130,15 +130,17 @@ export default function AgentDashboard() {
 
       if (!active) return;
 
+      const listings = (ownListings ?? []) as Listing[];
+
       if (listingsError) {
         setError("Your listing history could not load. Apply the latest SPATDEL database migration if you have not done so.");
       } else {
-        setListings((ownListings ?? []) as Listing[]);
+        setListings(listings);
       }
 
-      if (!listingsError && ownListings?.length) {
+      if (!listingsError && listings.length > 0) {
         setLoadingEnquiries(true);
-        const propertyIds = ownListings.map((listing) => listing.id);
+        const propertyIds = listings.map((listing) => listing.id);
         const { data: enquiryRows, error: enquiryError } = await supabase
           .from("property_enquiries")
           .select("id, property_id, tenant_id, conversation_id, subject, message, status, created_at")
@@ -156,7 +158,7 @@ export default function AgentDashboard() {
             ? await supabase.from("profiles").select("id, full_name").in("id", tenantIds)
             : { data: [] };
           const tenantNameById = new Map((tenantProfiles || []).map((tenant) => [tenant.id, tenant.full_name || "SPATDEL tenant"]));
-          const titleById = new Map(ownListings.map((listing) => [listing.id, listing.title]));
+          const titleById = new Map(listings.map((listing) => [listing.id, listing.title]));
           setEnquiries(rows.map((row) => ({
             ...row,
             property_title: titleById.get(row.property_id) || "Your property",

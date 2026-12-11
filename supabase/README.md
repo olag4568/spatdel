@@ -1,5 +1,19 @@
 # SPATDEL Supabase SQL
 
+## Current database setup (11 December 2026)
+
+The SPATDEL Supabase project has been initialized from the ordered migrations in `supabase/migrations`. This includes the profile and property foundations, saved properties, enquiries and messages, direct chat, member profiles, community and chairman features, tenant rewards, wallet/KYC foundations, and the final access-control RPCs.
+
+Verification against the live project confirmed:
+- 32 public tables exist.
+- Row Level Security is enabled on all 32 public tables.
+- The property contact, property review, administrator, member-profile, and chat RPCs exist.
+- Storage buckets for property images, profile photos, community posts, and community property inquiries exist.
+
+**Do not manually rerun the older feature SQL files in the Dashboard against this already initialized database.** For future schema changes, add a new timestamped migration to `supabase/migrations`, review it, apply it once to the intended Supabase project, and keep the migration file in GitHub.
+
+The database is initialized, but a fresh local `npm run build` and browser smoke test should still be run after syncing the latest application code.
+
 SQL setup and migration scripts for the SPATDEL Supabase database are stored in this folder.
 
 ## Apply the lifetime tenant spin reward

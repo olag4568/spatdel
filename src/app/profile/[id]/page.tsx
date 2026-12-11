@@ -100,12 +100,10 @@ function PublicProfileContent() {
       setProfile(profileData);
 
       if (profileData.role === "agent" || profileData.role === "landlord") {
-        const { data: listings, error: listingError } = await supabase
-          .from("properties")
-          .select("id, title, price, location, image, listing_purpose, beds, baths")
-          .eq("approval_status", "approved")
-          .or(`submitted_by.eq.${profileId},owner_id.eq.${profileId}`)
-          .order("created_at", { ascending: false });
+        const { data: listings, error: listingError } = await supabase.rpc(
+          "spatdel_get_public_profile_properties",
+          { target_profile_id: profileId }
+        );
 
         if (!active) return;
         if (listingError) {

@@ -86,7 +86,9 @@ $$;
 revoke all on function public.spatdel_update_my_profile(text, text, text, text, text, text) from public;
 grant execute on function public.spatdel_update_my_profile(text, text, text, text, text, text) to authenticated;
 
-create or replace function public.spatdel_get_my_profile()
+drop function if exists public.spatdel_get_my_profile();
+
+create function public.spatdel_get_my_profile()
 returns table (
   id uuid, full_name text, username text, bio text, avatar_url text,
   role text, contact_phone text, location text
@@ -102,22 +104,20 @@ as $$
   where p.id = auth.uid();
 $$;
 
+-- Keep public profile RPC limited to public-facing fields. Contact details
+-- are available only through the member's own profile RPC.
 create or replace function public.spatdel_get_public_profile(target_profile_id uuid)
-returns table (
-  id uuid, full_name text, username text, bio text, avatar_url text,
-  role text, contact_phone text, location text
-)
+returns table (id uuid, full_name text, username text, bio text, avatar_url text, role text)
 language sql
 stable
 security definer
 set search_path = ''
-as $$
-  select p.id, p.full_name, p.username, p.bio, p.avatar_url, p.role::text,
-         p.contact_phone, p.location
+as $
+  select p.id, p.full_name, p.username, p.bio, p.avatar_url, p.role::text
   from public.profiles p
   where p.id = target_profile_id
     and auth.uid() is not null;
-$$;
+$;
 
 create or replace function public.spatdel_search_profiles(
   search_text text default '',

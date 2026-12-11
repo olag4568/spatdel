@@ -12,7 +12,7 @@ CREATE OR REPLACE FUNCTION public.sp_atdel_sync_enquiry_message_to_chat()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+set search_path = ''
 AS $$
 DECLARE
   linked_conversation_id uuid;
@@ -40,7 +40,7 @@ CREATE OR REPLACE FUNCTION public.sp_atdel_sync_chat_message_to_enquiry()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+set search_path = ''
 AS $$
 DECLARE
   linked_enquiry_id uuid;
@@ -81,7 +81,7 @@ CREATE OR REPLACE FUNCTION public.sp_atdel_backfill_enquiry_chat_history()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+set search_path = ''
 AS $$
 BEGIN
   IF OLD.conversation_id IS NULL AND NEW.conversation_id IS NOT NULL THEN

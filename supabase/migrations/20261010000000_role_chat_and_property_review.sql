@@ -46,7 +46,7 @@ returns boolean
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   select exists (
     select 1
@@ -112,7 +112,7 @@ create or replace function public.spatdel_start_chat(
 returns uuid
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   actor_id uuid := auth.uid();
@@ -190,7 +190,7 @@ create or replace function public.spatdel_touch_conversation_updated_at()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 begin
   update public.spatdel_chat_conversations
@@ -255,7 +255,7 @@ create index if not exists properties_approval_status_created_idx
 create or replace function public.spatdel_sync_property_approval_status()
 returns trigger
 language plpgsql
-set search_path = public
+set search_path = ''
 as $$
 begin
   if tg_op = 'INSERT' then

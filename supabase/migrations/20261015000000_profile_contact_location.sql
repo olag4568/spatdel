@@ -112,12 +112,12 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select p.id, p.full_name, p.username, p.bio, p.avatar_url, p.role::text
   from public.profiles p
   where p.id = target_profile_id
     and auth.uid() is not null;
-$;
+$$;
 
 create or replace function public.spatdel_search_profiles(
   search_text text default '',

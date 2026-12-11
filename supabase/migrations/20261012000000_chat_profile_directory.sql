@@ -14,7 +14,7 @@ returns table (
 language plpgsql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   clean_search text := lower(trim(coalesce(search_text, '')));

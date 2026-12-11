@@ -64,7 +64,7 @@ export default function SignupPage() {
       return;
     }
 
-chairman validation    setLoading(true);
+    setLoading(true);
 
     const { data, error: signupError } =
       await supabase.auth.signUp({

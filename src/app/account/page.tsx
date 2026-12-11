@@ -802,7 +802,7 @@ export default function AccountPage() {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-[#738391]">
-                Tenant Dashboard
+                Your Dashboard
               </p>
 
               <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">

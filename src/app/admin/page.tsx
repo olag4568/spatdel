@@ -274,10 +274,10 @@ export default function AdminDashboard() {
 
       const reporterIds = Array.from(new Set(rows.map((report) => report.reporter_id)));
       const { data: reporterProfiles } = reporterIds.length
-        ? await supabase.from("profiles").select("id, full_name, email").in("id", reporterIds)
+        ? await supabase.from("profiles").select("id, full_name").in("id", reporterIds)
         : { data: [] };
       const reporterNameById = new Map(
-        (reporterProfiles || []).map((item) => [item.id, item.full_name || item.email || "SPATDEL member"])
+        (reporterProfiles || []).map((item) => [item.id, item.full_name || "SPATDEL member"])
       );
 
       setCommunityReports(rows.map((report) => ({
@@ -308,12 +308,8 @@ export default function AdminDashboard() {
       );
     } else {
       const applicationRows = (applicationsResult.data || []) as ChairmanApplication[];
-      const applicantIds = Array.from(new Set(applicationRows.map((application) => application.user_id)));
-      const { data: applicantProfiles } = applicantIds.length
-        ? await supabase.from("profiles").select("id, full_name, email").in("id", applicantIds)
-        : { data: [] };
       const applicantById = new Map(
-        (applicantProfiles || []).map((item) => [item.id, item])
+        (allUsers || []).map((item) => [item.id, item])
       );
       setChairmanApplications(applicationRows.map((application) => ({
         ...application,

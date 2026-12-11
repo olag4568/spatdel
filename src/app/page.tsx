@@ -23,8 +23,6 @@ import {
 type Property = {
   id: string;
   created_at?: string;
-  owner_id?: string | null;
-  submitted_by?: string | null;
   title: string;
   price: string;
   beds: number;
@@ -294,7 +292,7 @@ export default function Home() {
 
       const { data, error } = await supabase
         .from("properties")
-        .select("*")
+        .select("id, title, price, beds, baths, sqm, image, images, flood, power, verified, location, type, listing_purpose, flood_risk, power_hours, description, created_at")
         // Public browsing must never show listings awaiting admin approval.
         .eq("verified", true)
         .order("created_at", { ascending: false });
@@ -466,7 +464,7 @@ export default function Home() {
   |--------------------------------------------------------------------------
   */
 
-  function handlePropertyEnquiry(property: Property) {
+  async function handlePropertyEnquiry(property: Property) {
     if (!user) {
       goToLoginFromProperty(property);
       return;
@@ -476,12 +474,19 @@ export default function Home() {
     setEnquirySuccess(false);
     setMessageError("");
 
-    // Use the owner/submitter already returned with the public listing.
-    // Avoid a second properties query that can fail under row-level security.
-    const targetUserId = property.owner_id || property.submitted_by;
+    const { data: targetUserId, error: ownerError } = await supabase.rpc(
+      "spatdel_get_property_contact",
+      { p_property_id: property.id }
+    );
+
+    if (ownerError) {
+      console.error("Could not resolve property contact:", ownerError);
+      window.alert("We could not find the agent or landlord for this property. Please try again.");
+      return;
+    }
 
     if (!targetUserId) {
-      window.alert("This property has no assigned agent or landlord yet, so SPATDEL cannot open the correct conversation. Please contact support or try another listing.");
+      window.alert("This property has no assigned agent or landlord yet. Please contact support or try another listing.");
       return;
     }
 
@@ -490,7 +495,6 @@ export default function Home() {
       return;
     }
 
-    // Contact always opens the shared Messages inbox, never the old inline chat box.
     setEnquiryMode(false);
     setChatMode(false);
     setSelectedProperty(null);
@@ -531,16 +535,13 @@ export default function Home() {
     setEnquirySubmitting(true);
 
     try {
-      // Resolve the actual listing owner so the conversation goes to the right account.
-      const { data: propertyOwner, error: ownerError } = await supabase
-        .from("properties")
-        .select("owner_id, submitted_by")
-        .eq("id", selectedProperty.id)
-        .single();
+      // Resolve the listing contact through a restricted RPC; owner IDs are not public columns.
+      const { data: targetUserId, error: ownerError } = await supabase.rpc(
+        "spatdel_get_property_contact",
+        { p_property_id: selectedProperty.id }
+      );
 
       if (ownerError) throw new Error("We could not find the agent or landlord for this property.");
-
-      const targetUserId = propertyOwner?.owner_id || propertyOwner?.submitted_by;
       if (!targetUserId) {
         setEnquiryError("This property has no assigned agent or landlord yet.");
         return;

@@ -39,7 +39,7 @@ alter table public.profiles
 create or replace function public.spatdel_assign_default_username()
 returns trigger
 language plpgsql
-set search_path = public
+set search_path = ''
 as $$
 declare
   base_name text;
@@ -114,7 +114,7 @@ create or replace function public.spatdel_update_my_profile(
 returns table (id uuid, full_name text, username text, bio text, avatar_url text, role text)
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   actor_id uuid := auth.uid();
@@ -167,7 +167,7 @@ returns table (id uuid, full_name text, username text, bio text, avatar_url text
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   select p.id, p.full_name, p.username, p.bio, p.avatar_url, p.role::text
   from public.profiles p
@@ -184,7 +184,7 @@ returns table (id uuid, full_name text, username text, bio text, avatar_url text
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   select p.id, p.full_name, p.username, p.bio, p.avatar_url, p.role::text
   from public.profiles p
@@ -205,7 +205,7 @@ returns table (id uuid, full_name text, username text, bio text, avatar_url text
 language plpgsql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   clean_search text := lower(trim(coalesce(search_text, '')));

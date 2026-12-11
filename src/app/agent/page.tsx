@@ -124,11 +124,9 @@ export default function AgentDashboard() {
 
       setProfile(data as Profile);
 
-      const { data: ownListings, error: listingsError } = await supabase
-        .from("properties")
-        .select("id, title, price, location, approval_status, created_at, review_note")
-        .eq("submitted_by", authData.user.id)
-        .order("created_at", { ascending: false });
+      const { data: ownListings, error: listingsError } = await supabase.rpc(
+        "spatdel_get_my_property_reviews"
+      );
 
       if (!active) return;
 
@@ -155,9 +153,9 @@ export default function AgentDashboard() {
           const rows = enquiryRows || [];
           const tenantIds = Array.from(new Set(rows.map((row) => row.tenant_id)));
           const { data: tenantProfiles } = tenantIds.length
-            ? await supabase.from("profiles").select("id, full_name, email").in("id", tenantIds)
+            ? await supabase.from("profiles").select("id, full_name").in("id", tenantIds)
             : { data: [] };
-          const tenantNameById = new Map((tenantProfiles || []).map((tenant) => [tenant.id, tenant.full_name || tenant.email || "SPATDEL tenant"]));
+          const tenantNameById = new Map((tenantProfiles || []).map((tenant) => [tenant.id, tenant.full_name || "SPATDEL tenant"]));
           const titleById = new Map(ownListings.map((listing) => [listing.id, listing.title]));
           setEnquiries(rows.map((row) => ({
             ...row,
@@ -353,11 +351,9 @@ export default function AgentDashboard() {
           type: propertyType,
           listing_purpose: listingPurpose,
           description: description.trim() || null,
-          verified: false,
-          approval_status: "pending",
           submitted_by: profile.id,
         })
-        .select("id, title, price, location, approval_status, created_at, review_note")
+        .select("id, title, price, location, approval_status, created_at")
         .single();
 
       if (insertError) {

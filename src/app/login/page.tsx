@@ -112,10 +112,14 @@ export default function LoginPage() {
 
       {/* LOGIN */}
       <section className="flex min-h-[calc(100vh-76px)] items-center justify-center px-5 py-12 sm:px-8">
-        <div className="grid w-full max-w-[1000px] overflow-hidden rounded-2xl bg-white shadow-xl lg:grid-cols-2">
+        <div className="grid w-full max-w-[1200px] overflow-hidden rounded-2xl bg-white shadow-xl lg:grid-cols-2">
 
           {/* LEFT SIDE */}
-          <div className="hidden bg-[#102f46] p-10 text-white lg:flex lg:flex-col lg:justify-between">
+          <div className="relative hidden overflow-hidden bg-[#102f46] bg-cover bg-center p-10 text-white lg:flex lg:flex-col lg:justify-between"
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg, rgba(7, 27, 38, 0.48), rgba(7, 27, 38, 0.88)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85')",
+            }}>
             <div>
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#19e58f] text-[#071b18]">
                 <ShieldCheck size={26} />
@@ -147,7 +151,7 @@ export default function LoginPage() {
 
           {/* RIGHT SIDE */}
           <div className="p-7 sm:p-10 lg:p-12">
-            <div className="mx-auto max-w-md">
+            <div className="mx-auto max-w-lg">
 
               {/* MOBILE LOGO */}
               <div className="lg:hidden">

@@ -42,7 +42,7 @@ create or replace function public.spatdel_create_chairman_application()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   requested_role text;

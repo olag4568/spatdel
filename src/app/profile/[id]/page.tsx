@@ -30,7 +30,7 @@ function roleLabel(role: Role) {
   if (role === "chairman") return "Community Chairman";
   if (role === "agent") return "Agent";
   if (role === "landlord") return "Landlord";
-  if (role === "tenant") return "Tenant";
+  if (role === "tenant") return "Free Member";
   return "SPATDEL member";
 }
 

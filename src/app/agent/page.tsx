@@ -112,13 +112,8 @@ export default function AgentDashboard() {
         return;
       }
 
-      if (data.role === "chairman") {
-        router.replace("/chairman");
-        return;
-      }
-
-      if (data.role !== "agent" && data.role !== "landlord") {
-        router.replace(data.role === "admin" ? "/admin" : "/");
+      if (data.role === "admin") {
+        router.replace("/admin");
         return;
       }
 
@@ -284,7 +279,7 @@ export default function AgentDashboard() {
     setNotice("");
 
     if (!profile) {
-      setError("Sign in with an agent or landlord account first.");
+      setError("Please sign in to submit a property.");
       return;
     }
 
@@ -407,7 +402,7 @@ export default function AgentDashboard() {
             <img src="/spatdel.png" alt="SPATDEL" className="h-12 w-auto object-contain" />
             <div className="hidden border-l border-[#dce3e7] pl-3 sm:block">
               <p className="font-bold">Property Dashboard</p>
-              <p className="text-xs capitalize text-[#687987]">{profile?.role} account</p>
+              <p className="text-xs text-[#687987]">Member property dashboard</p>
             </div>
           </div>
           <div className="flex items-center gap-2">

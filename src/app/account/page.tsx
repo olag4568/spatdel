@@ -870,10 +870,6 @@ export default function AccountPage() {
                 </div>
               </div>
 
-              <div className="flex w-fit items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white">
-                <User size={17} />
-                {getRoleLabel()}
-              </div>
             </div>
           </div>
 
@@ -1625,9 +1621,6 @@ export default function AccountPage() {
                         {user?.email}
                       </p>
 
-                      <p className="mt-1 text-xs font-semibold capitalize text-[#102f46]">
-                        {getRoleLabel()}
-                      </p>
                     </div>
 
                     <button

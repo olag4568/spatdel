@@ -824,6 +824,13 @@ export default function AccountPage() {
                 Edit My Profile
               </button>
               <button
+                onClick={() => router.push("/agent")}
+                className="inline-flex w-fit items-center gap-2 rounded-full bg-[#102f46] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#183d57]"
+              >
+                <Home size={17} />
+                Post a Property
+              </button>
+              <button
                 onClick={() => user?.id && router.push(`/profile/${user.id}`)}
                 disabled={!user?.id}
                 className="inline-flex w-fit items-center gap-2 rounded-full border border-[#d5dde2] bg-white px-5 py-3 text-sm font-bold text-[#102f46] transition hover:bg-[#f1f4f5] disabled:opacity-50"

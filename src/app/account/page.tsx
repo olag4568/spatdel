@@ -387,7 +387,7 @@ export default function AccountPage() {
         error: propertiesError,
       } = await supabase
         .from("properties")
-        .select("*")
+        .select("id, title, price, beds, baths, sqm, image, images, flood, power, verified, location, type, listing_purpose, flood_risk, power_hours, description, created_at")
         .in("id", propertyIds);
 
       if (!mounted) return;

@@ -27,7 +27,7 @@ returns table (
 )
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   actor_id uuid := auth.uid();
@@ -94,7 +94,7 @@ returns table (
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   select p.id, p.full_name, p.username, p.bio, p.avatar_url, p.role::text,
          p.contact_phone, p.location
@@ -110,7 +110,7 @@ returns table (
 language sql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
   select p.id, p.full_name, p.username, p.bio, p.avatar_url, p.role::text,
          p.contact_phone, p.location
@@ -127,7 +127,7 @@ returns table (id uuid, full_name text, username text, bio text, avatar_url text
 language plpgsql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   clean_search text := lower(trim(coalesce(search_text, '')));

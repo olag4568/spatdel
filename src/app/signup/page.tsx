@@ -196,8 +196,14 @@ export default function SignupPage() {
       <section className="flex min-h-[calc(100vh-76px)] items-center justify-center px-5 py-12 sm:px-8">
         <div className="grid w-full max-w-[1000px] overflow-hidden rounded-2xl bg-white shadow-xl lg:grid-cols-2">
           {/* LEFT SIDE */}
-          <div className="hidden bg-[#102f46] p-10 text-white lg:flex lg:flex-col lg:justify-between">
-            <div>
+          <div
+            className="relative hidden overflow-hidden bg-[#102f46] bg-cover bg-center p-10 text-white lg:flex lg:flex-col lg:justify-between"
+            style={{
+              backgroundImage:
+                "linear-gradient(180deg, rgba(7, 27, 38, 0.48), rgba(7, 27, 38, 0.88)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85')",
+            }}
+          >
+            <div className="relative z-10">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#19e58f] text-[#071b18]">
                 <UserPlus size={26} />
               </div>
@@ -216,7 +222,7 @@ export default function SignupPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-white/5 p-5">
+            <div className="relative z-10 rounded-xl border border-white/15 bg-[#102f46]/45 p-5 backdrop-blur-sm">
               <p className="text-sm font-bold">
                 Rent with certainty.
               </p>

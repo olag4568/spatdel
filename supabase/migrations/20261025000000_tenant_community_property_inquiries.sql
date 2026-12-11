@@ -10,7 +10,7 @@ create or replace function public.spatdel_enforce_tenant_property_inquiry()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   has_property_inquiry boolean;

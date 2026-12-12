@@ -84,7 +84,7 @@ export default function MyPropertiesPage() {
   return (
     <main className="min-h-screen bg-[#f3f7f4] text-[#17382e]">
       <header className="sticky top-0 z-30 border-b border-[#e2eae5] bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-7">
+        <div className="spatdel-page-container spatdel-page-container--wide flex items-center justify-between gap-4 py-3.5 sm:px-7">
           <button onClick={() => router.push("/account")} className="flex items-center gap-3 text-left">
             <img src="/spatdel.png" alt="SPATDEL" className="h-11 w-auto object-contain" />
             <span className="hidden border-l border-[#e2eae5] pl-3 sm:block">
@@ -103,7 +103,7 @@ export default function MyPropertiesPage() {
         </div>
       </header>
 
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-7 sm:py-10">
+      <section className="spatdel-page-container spatdel-page-container--wide py-8 sm:px-7 sm:py-10">
         <div className="relative isolate overflow-hidden rounded-[1.8rem] bg-[#123d31] px-6 py-8 text-white sm:px-9 sm:py-10">
           <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -bottom-28 right-[22%] h-56 w-56 rounded-full bg-[#35a77e]/20 blur-3xl" />

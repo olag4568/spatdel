@@ -1037,6 +1037,24 @@ export default function AccountPage() {
               </div>
             </button>
 
+            {/* MY PROPERTIES */}
+            <button
+              onClick={() => router.push("/my-properties")}
+              className="group rounded-[24px] border border-[#e3ebe6] bg-white p-6 text-left shadow-[0_6px_24px_rgba(16,47,70,0.035)] transition duration-200 hover:-translate-y-1 hover:border-[#b9d9c8] hover:shadow-[0_14px_32px_rgba(16,47,70,0.08)]"
+            >
+              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8f4ed] text-[#087b62]">
+                <Home size={21} />
+              </div>
+              <h3 className="font-bold">My Properties</h3>
+              <p className="mt-1 text-sm text-[#738391]">
+                Track your property submissions and review feedback.
+              </p>
+              <div className="mt-4 flex items-center gap-1 text-xs font-bold text-[#087b62]">
+                Manage Listings
+                <ChevronRight size={14} />
+              </div>
+            </button>
+
             {/* ESCROW */}
             <button
               onClick={() => {

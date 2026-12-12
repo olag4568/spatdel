@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft, Building2, CheckCircle2, Clock3, FileText, Home,
-  LoaderCircle, MapPin, Plus, RefreshCw, Search, ShieldAlert,
+  LoaderCircle, MapPin, Plus, RefreshCw, ShieldAlert,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 

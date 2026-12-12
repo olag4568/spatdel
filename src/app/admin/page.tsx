@@ -70,6 +70,24 @@ type CommunityOption = {
   status: "active" | "inactive" | "pending";
 };
 
+type ChairmanAssignment = {
+  id: string;
+  community_id: string;
+  chairman_id: string;
+  chairman_name: string;
+  chairman_email: string | null;
+};
+
+type CommunityMembership = {
+  id: string;
+  community_id: string;
+  member_id: string;
+  status: "active" | "pending" | "suspended";
+  joined_at: string;
+  member_name: string;
+  member_email: string | null;
+};
+
 type CommunityReport = {
   id: string;
   reporter_id: string;
@@ -116,6 +134,11 @@ export default function AdminDashboard() {
   const [communityReports, setCommunityReports] = useState<CommunityReport[]>([]);
   const [chairmanApplications, setChairmanApplications] = useState<ChairmanApplication[]>([]);
   const [communities, setCommunities] = useState<CommunityOption[]>([]);
+  const [chairmanAssignments, setChairmanAssignments] = useState<ChairmanAssignment[]>([]);
+  const [communityMemberships, setCommunityMemberships] = useState<CommunityMembership[]>([]);
+  const [selectedChairmanByCommunity, setSelectedChairmanByCommunity] = useState<Record<string, string>>({});
+  const [assigningChairmanCommunityId, setAssigningChairmanCommunityId] = useState<string | null>(null);
+  const [updatingMembershipId, setUpdatingMembershipId] = useState<string | null>(null);
   const [selectedCommunityByApplication, setSelectedCommunityByApplication] = useState<Record<string, string>>({});
   const [loadingChairmanApplications, setLoadingChairmanApplications] = useState(false);
   const [reviewingApplicationId, setReviewingApplicationId] = useState<string | null>(null);
@@ -290,7 +313,7 @@ export default function AdminDashboard() {
     setLoadingReports(false);
 
     setLoadingChairmanApplications(true);
-    const [applicationsResult, communitiesResult] = await Promise.all([
+    const [applicationsResult, communitiesResult, assignmentsResult, membershipsResult] = await Promise.all([
       supabase
         .from("chairman_applications")
         .select("id, user_id, community_name, country, state, local_government, reason, status, created_at")
@@ -299,6 +322,13 @@ export default function AdminDashboard() {
         .from("communities")
         .select("id, name, country, state, local_government, status")
         .order("name", { ascending: true }),
+      supabase
+        .from("community_chairmen")
+        .select("id, community_id, chairman_id, profiles!community_chairmen_chairman_id_fkey(full_name, email)"),
+      supabase
+        .from("community_memberships")
+        .select("id, community_id, member_id, status, joined_at, profiles!community_memberships_member_id_fkey(full_name, email)")
+        .order("joined_at", { ascending: false }),
     ]);
 
     if (applicationsResult.error) {
@@ -329,6 +359,32 @@ export default function AdminDashboard() {
     } else {
       setCommunities((communitiesResult.data || []) as CommunityOption[]);
     }
+    if (assignmentsResult.error) {
+      setError((current) => current ? `${current} Chairman assignments: ${assignmentsResult.error.message}` : `Could not load chairman assignments: ${assignmentsResult.error.message}`);
+    } else {
+      setChairmanAssignments((assignmentsResult.data || []).map((row: any) => ({
+        id: row.id,
+        community_id: row.community_id,
+        chairman_id: row.chairman_id,
+        chairman_name: row.profiles?.full_name || "SPATDEL chairman",
+        chairman_email: row.profiles?.email || null,
+      })));
+    }
+
+    if (membershipsResult.error) {
+      setError((current) => current ? `${current} Memberships: ${membershipsResult.error.message}` : `Could not load community memberships: ${membershipsResult.error.message}`);
+    } else {
+      setCommunityMemberships((membershipsResult.data || []).map((row: any) => ({
+        id: row.id,
+        community_id: row.community_id,
+        member_id: row.member_id,
+        status: row.status,
+        joined_at: row.joined_at,
+        member_name: row.profiles?.full_name || "SPATDEL member",
+        member_email: row.profiles?.email || null,
+      })));
+    }
+
     setLoadingChairmanApplications(false);
     setLoading(false);
   }, [router, supabase]);
@@ -654,6 +710,72 @@ export default function AdminDashboard() {
     setReviewingApplicationId(null);
   }
 
+  async function assignChairman(community: CommunityOption) {
+    const chairmanId = selectedChairmanByCommunity[community.id];
+    if (!chairmanId) {
+      setError("Select a chairman to assign to this community.");
+      return;
+    }
+    const chairman = users.find((item) => item.id === chairmanId && item.role === "chairman");
+    if (!chairman) {
+      setError("Only users with the chairman role can be assigned here.");
+      return;
+    }
+    setError("");
+    setSuccess("");
+    setAssigningChairmanCommunityId(community.id);
+    const { data: { user } } = await supabase.auth.getUser();
+    const { error: assignmentError } = await supabase.from("community_chairmen").upsert({
+      community_id: community.id,
+      chairman_id: chairmanId,
+      assigned_by: user?.id ?? null,
+    }, { onConflict: "community_id,chairman_id" });
+    if (assignmentError) {
+      setError(`Could not assign chairman: ${assignmentError.message}`);
+      setAssigningChairmanCommunityId(null);
+      return;
+    }
+    setChairmanAssignments((current) => current.some((item) => item.community_id === community.id && item.chairman_id === chairmanId) ? current : [...current, {
+      id: `${community.id}-${chairmanId}`,
+      community_id: community.id,
+      chairman_id: chairmanId,
+      chairman_name: chairman.full_name || "SPATDEL chairman",
+      chairman_email: chairman.email,
+    }]);
+    setSelectedChairmanByCommunity((current) => ({ ...current, [community.id]: "" }));
+    setSuccess(`${chairman.full_name || "Chairman"} assigned to ${community.name}.`);
+    setAssigningChairmanCommunityId(null);
+  }
+
+  async function removeChairmanAssignment(assignment: ChairmanAssignment) {
+    const confirmed = window.confirm(`Remove ${assignment.chairman_name} from this community?`);
+    if (!confirmed) return;
+    setError("");
+    setSuccess("");
+    const { error: removeError } = await supabase.from("community_chairmen").delete().eq("community_id", assignment.community_id).eq("chairman_id", assignment.chairman_id);
+    if (removeError) {
+      setError(`Could not remove chairman assignment: ${removeError.message}`);
+      return;
+    }
+    setChairmanAssignments((current) => current.filter((item) => item.id !== assignment.id));
+    setSuccess(`${assignment.chairman_name} was removed from the community assignment.`);
+  }
+
+  async function updateMembershipStatus(membership: CommunityMembership, nextStatus: CommunityMembership["status"]) {
+    setError("");
+    setSuccess("");
+    setUpdatingMembershipId(membership.id);
+    const { error: updateError } = await supabase.from("community_memberships").update({ status: nextStatus }).eq("id", membership.id);
+    if (updateError) {
+      setError(`Could not update membership: ${updateError.message}`);
+      setUpdatingMembershipId(null);
+      return;
+    }
+    setCommunityMemberships((current) => current.map((item) => item.id === membership.id ? { ...item, status: nextStatus } : item));
+    setSuccess(`${membership.member_name}'s membership is now ${nextStatus}.`);
+    setUpdatingMembershipId(null);
+  }
+
   async function resolveCommunityReport(reportId: string) {
     setError("");
     setSuccess("");
@@ -840,6 +962,7 @@ export default function AdminDashboard() {
           <a href="#overview" className="shrink-0 rounded-full bg-[#e7f3ed] px-4 py-2 text-[#087b62]">Overview</a>
           <a href="#community-overview" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Community overview</a>
           <a href="#chairman-applications" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Community setup</a>
+          <a href="#community-people" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Chairmen & members</a>
           <a href="#community-moderation" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Reports</a>
           <a href="#user-management" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Users</a>
           <a href="#property-management" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Properties</a>
@@ -1125,6 +1248,45 @@ export default function AdminDashboard() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* CHAIRMAN ASSIGNMENTS AND MEMBERSHIP */}
+        <section id="community-people" className="mt-8 scroll-mt-36 overflow-hidden rounded-3xl border border-[#dfe9e4] bg-white shadow-[0_10px_36px_rgba(16,47,70,0.05)]">
+          <div className="border-b border-[#102f46]/10 p-5 sm:p-6">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e4f5ee] text-[#087b62]"><Users size={20} /></div>
+              <div><h2 className="text-xl font-black">Chairmen & community members</h2><p className="text-xs text-[#71808a]">Assign community leaders and monitor or update membership status.</p></div>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl bg-[#f3f7f5] p-3"><p className="text-xs text-[#71808a]">Chairman assignments</p><p className="mt-1 text-2xl font-black">{chairmanAssignments.length}</p></div>
+              <div className="rounded-xl bg-[#eaf6ef] p-3"><p className="text-xs text-[#087b62]">Active memberships</p><p className="mt-1 text-2xl font-black text-[#087b62]">{communityMemberships.filter((item) => item.status === "active").length}</p></div>
+              <div className="rounded-xl bg-[#fff6e9] p-3"><p className="text-xs text-[#a45b12]">Pending memberships</p><p className="mt-1 text-2xl font-black text-[#a45b12]">{communityMemberships.filter((item) => item.status === "pending").length}</p></div>
+            </div>
+          </div>
+          <div className="space-y-4 p-5 sm:p-6">
+            {communities.length === 0 ? <div className="rounded-xl border border-dashed border-[#102f46]/15 p-8 text-center text-sm text-[#71808a]">Create a community first. Its chairman assignments and memberships will appear here.</div> : communities.map((community) => {
+              const assignments = chairmanAssignments.filter((item) => item.community_id === community.id);
+              const memberships = communityMemberships.filter((item) => item.community_id === community.id);
+              return <article key={community.id} className="rounded-2xl border border-[#dfe9e4] p-4 sm:p-5">
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                  <div><div className="flex flex-wrap items-center gap-2"><h3 className="font-black text-[#102f46]">{community.name}</h3><span className="rounded-full bg-[#f3f7f5] px-2.5 py-1 text-[10px] font-bold uppercase text-[#61736e]">{community.status}</span></div><p className="mt-1 text-xs text-[#71808a]">{[community.local_government, community.state, community.country].filter(Boolean).join(", ")}</p></div>
+                  <div className="text-xs text-[#71808a]">{memberships.length} member{memberships.length === 1 ? "" : "s"} · {assignments.length} chairman{assignments.length === 1 ? "" : "s"}</div>
+                </div>
+                <div className="mt-4 grid gap-4 lg:grid-cols-2">
+                  <div className="rounded-xl bg-[#f8fbf9] p-3">
+                    <h4 className="text-xs font-extrabold uppercase tracking-wide text-[#087b62]">Assigned chairmen</h4>
+                    {assignments.length ? <div className="mt-3 space-y-2">{assignments.map((assignment) => <div key={assignment.id} className="flex items-center justify-between gap-2 rounded-lg border border-[#e1ebe5] bg-white p-2.5"><div className="min-w-0"><p className="truncate text-sm font-bold">{assignment.chairman_name}</p>{assignment.chairman_email && <p className="truncate text-xs text-[#71808a]">{assignment.chairman_email}</p>}</div><button type="button" onClick={() => void removeChairmanAssignment(assignment)} className="shrink-0 rounded-lg border border-red-200 px-2.5 py-1.5 text-[11px] font-bold text-red-700 hover:bg-red-50">Remove</button></div>)}</div> : <p className="mt-2 text-xs text-[#71808a]">No chairman assigned yet.</p>}
+                    <div className="mt-3 flex flex-col gap-2 sm:flex-row"><select value={selectedChairmanByCommunity[community.id] || ""} onChange={(event) => setSelectedChairmanByCommunity((current) => ({ ...current, [community.id]: event.target.value }))} className="min-w-0 flex-1 rounded-lg border border-[#102f46]/15 bg-white px-3 py-2 text-xs outline-none focus:border-[#087b62]"><option value="">Choose a chairman</option>{users.filter((item) => item.role === "chairman" && !assignments.some((assignment) => assignment.chairman_id === item.id)).map((item) => <option key={item.id} value={item.id}>{item.full_name || item.email || "Chairman"}</option>)}</select><button type="button" onClick={() => void assignChairman(community)} disabled={!selectedChairmanByCommunity[community.id] || assigningChairmanCommunityId === community.id} className="rounded-lg bg-[#087b62] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">{assigningChairmanCommunityId === community.id ? "Assigning..." : "Assign chairman"}</button></div>
+                    {users.every((item) => item.role !== "chairman") && <p className="mt-2 text-[11px] text-[#9a6a22]">No users currently have the chairman role. Approve an application or update a member's role first.</p>}
+                  </div>
+                  <div className="rounded-xl bg-[#f8fbf9] p-3">
+                    <div className="flex items-center justify-between gap-2"><h4 className="text-xs font-extrabold uppercase tracking-wide text-[#087b62]">Membership</h4><span className="text-[11px] text-[#71808a]">{memberships.filter((item) => item.status === "active").length} active</span></div>
+                    {memberships.length ? <div className="mt-3 max-h-64 space-y-2 overflow-y-auto">{memberships.map((membership) => <div key={membership.id} className="flex items-center justify-between gap-2 rounded-lg border border-[#e1ebe5] bg-white p-2.5"><div className="min-w-0"><p className="truncate text-sm font-bold">{membership.member_name}</p><p className="truncate text-xs text-[#71808a]">{membership.member_email || formatDate(membership.joined_at)}</p><span className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold capitalize ${membership.status === "active" ? "bg-[#e4f5ee] text-[#087b62]" : membership.status === "pending" ? "bg-amber-50 text-amber-700" : "bg-red-50 text-red-700"}`}>{membership.status}</span></div><button type="button" onClick={() => void updateMembershipStatus(membership, membership.status === "suspended" ? "active" : "suspended")} disabled={updatingMembershipId === membership.id} className="shrink-0 rounded-lg border border-[#102f46]/15 px-2.5 py-1.5 text-[11px] font-bold text-[#102f46] hover:bg-[#f3f7f5] disabled:opacity-50">{updatingMembershipId === membership.id ? "Saving..." : membership.status === "suspended" ? "Reactivate" : "Suspend"}</button></div>)}</div> : <p className="mt-2 text-xs text-[#71808a]">No members have joined this community yet.</p>}
+                  </div>
+                </div>
+              </article>;
+            })}
           </div>
         </section>
 

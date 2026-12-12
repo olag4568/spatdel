@@ -143,6 +143,11 @@ export default function AdminDashboard() {
   const [loadingChairmanApplications, setLoadingChairmanApplications] = useState(false);
   const [reviewingApplicationId, setReviewingApplicationId] = useState<string | null>(null);
   const [newCommunityName, setNewCommunityName] = useState("");
+  const [newCommunityDescription, setNewCommunityDescription] = useState("");
+  const [newCommunityAddress, setNewCommunityAddress] = useState("");
+  const [newCommunityPhone, setNewCommunityPhone] = useState("");
+  const [newCommunityRules, setNewCommunityRules] = useState("");
+  const [newCommunityStatus, setNewCommunityStatus] = useState<"active" | "inactive">("active");
   const [newCommunityCountry, setNewCommunityCountry] = useState("");
   const [newCommunityRegions, setNewCommunityRegions] = useState<string[]>([]);
 
@@ -560,10 +565,14 @@ export default function AdminDashboard() {
       .from("communities")
       .insert({
         name,
+        description: newCommunityDescription.trim() || null,
+        address: newCommunityAddress.trim() || null,
+        contact_phone: newCommunityPhone.trim() || null,
+        rules: newCommunityRules.trim() || null,
         country,
         state,
         local_government: localGovernment,
-        status: "active",
+        status: newCommunityStatus,
         created_by: user?.id ?? null,
       })
       .select("id, name, country, state, local_government, status")
@@ -577,6 +586,11 @@ export default function AdminDashboard() {
 
     setCommunities((current) => [...current, data as CommunityOption].sort((a, b) => a.name.localeCompare(b.name)));
     setNewCommunityName("");
+    setNewCommunityDescription("");
+    setNewCommunityAddress("");
+    setNewCommunityPhone("");
+    setNewCommunityRules("");
+    setNewCommunityStatus("active");
     setNewCommunityCountry("");
     setNewCommunityState("");
     setNewCommunityLga("");

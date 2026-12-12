@@ -32,6 +32,9 @@ import {
   Eye,
   XCircle,
   Send,
+  Menu,
+  X,
+  Compass,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -81,6 +84,7 @@ export default function AccountPage() {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   // USER ROLE
   const [userRole, setUserRole] =
@@ -770,46 +774,62 @@ export default function AccountPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f7f2] text-[#102f46]">
+    <main className="min-h-screen bg-[#f5f8f6] text-[#102f46]">
       {/* NAVBAR */}
-      <header className="sticky top-0 z-50 border-b border-[#dfe4e7] bg-[#f8f7f2]/95 backdrop-blur">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-          <button
-            onClick={goHome}
-            className="flex items-center"
-          >
-            <img
-              src="/spatdel.png"
-              alt="SPATDEL"
-              className="h-14 w-auto object-contain"
-            />
+      <header className="sticky top-0 z-50 border-b border-[#e5ebe8] bg-white/95 shadow-[0_4px_24px_rgba(16,47,70,0.04)] backdrop-blur-xl">
+        <div className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between px-5 sm:px-8">
+          <button onClick={goHome} className="flex shrink-0 items-center" aria-label="SPATDEL home">
+            <img src="/spatdel.png" alt="SPATDEL" className="h-12 w-auto object-contain" />
           </button>
-
-          <button
-            onClick={goHome}
-            className="flex items-center gap-2 rounded-full border border-[#d5dde2] bg-white px-4 py-2.5 text-sm font-semibold transition hover:border-[#102f46] hover:bg-[#f1f4f5]"
-          >
-            <ArrowLeft size={17} />
-            Back Home
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
+            <button onClick={goHome} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Find homes</button>
+            <button onClick={() => router.push("/community")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Community</button>
+            <button onClick={() => router.push("/messages")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Messages</button>
+            <button onClick={() => router.push("/profile/edit")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Profile</button>
+          </nav>
+          <div className="hidden items-center gap-3 md:flex">
+            <button onClick={() => router.push("/agent")} className="inline-flex items-center gap-2 rounded-full bg-[#087b62] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#066b55]">
+              <Home size={16} /> Post a property
+            </button>
+            <button onClick={handleSignOut} disabled={signingOut} aria-label="Sign out" title="Sign out" className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e0e8e4] bg-white text-[#66766f] transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50">
+              <LogOut size={17} />
+            </button>
+          </div>
+          <button type="button" onClick={() => setMobileNavOpen((open) => !open)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#e0e8e4] bg-white text-[#102f46] md:hidden" aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}>
+            {mobileNavOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
+        {mobileNavOpen && (
+          <div className="border-t border-[#edf1ee] bg-white px-5 py-4 shadow-lg md:hidden">
+            <nav className="mx-auto flex max-w-[1400px] flex-col gap-1" aria-label="Mobile navigation">
+              <button onClick={() => { goHome(); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Find homes</button>
+              <button onClick={() => { router.push("/community"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Community</button>
+              <button onClick={() => { router.push("/messages"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Messages</button>
+              <button onClick={() => { router.push("/profile/edit"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Profile settings</button>
+              <button onClick={() => { router.push("/agent"); setMobileNavOpen(false); }} className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#087b62] px-4 py-3 text-sm font-bold text-white"><Home size={16} /> Post a property</button>
+              <button onClick={handleSignOut} disabled={signingOut} className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-red-600 hover:bg-red-50"><LogOut size={16} /> {signingOut ? "Signing out..." : "Sign out"}</button>
+            </nav>
+          </div>
+        )}
       </header>
 
       {/* CONTENT */}
-      <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
+      <section className="mx-auto max-w-[1400px] px-5 py-8 sm:px-8 lg:py-11">
         {/* DASHBOARD HEADER */}
-        <div className="mb-8">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="relative mb-7 overflow-hidden rounded-[30px] bg-gradient-to-br from-[#102f46] via-[#124b4b] to-[#087b62] px-6 py-8 text-white shadow-[0_18px_55px_rgba(16,47,70,0.13)] sm:px-9 sm:py-10">
+          <div className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute -right-2 -bottom-40 h-80 w-80 rounded-full border border-white/10" />
+          <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-[#738391]">
-                Your Dashboard
+              <p className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#b8ddd0]">
+                <Compass size={14} /> Your SPATDEL space
               </p>
 
-              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[42px]">
                 Welcome back, {getUserName()}.
               </h1>
 
-              <p className="mt-3 max-w-2xl text-[#607080]">
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
                 Find your next home, manage saved properties
                 and keep track of your SPATDEL activity.
               </p>
@@ -818,14 +838,14 @@ export default function AccountPage() {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => router.push("/profile/edit")}
-                className="inline-flex w-fit items-center gap-2 rounded-full border border-[#087b62]/30 bg-[#e8f4ed] px-5 py-3 text-sm font-bold text-[#087b62] transition hover:bg-[#dff0e7]"
+                className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20"
               >
                 <Pencil size={17} />
                 Edit My Profile
               </button>
               <button
                 onClick={() => router.push("/agent")}
-                className="inline-flex w-fit items-center gap-2 rounded-full bg-[#102f46] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#183d57]"
+                className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-[#087b62] shadow-sm transition hover:bg-[#eff8f3]"
               >
                 <Home size={17} />
                 Post a Property
@@ -833,7 +853,7 @@ export default function AccountPage() {
               <button
                 onClick={() => user?.id && router.push(`/profile/${user.id}`)}
                 disabled={!user?.id}
-                className="inline-flex w-fit items-center gap-2 rounded-full border border-[#d5dde2] bg-white px-5 py-3 text-sm font-bold text-[#102f46] transition hover:bg-[#f1f4f5] disabled:opacity-50"
+                className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20 disabled:opacity-50"
               >
                 <User size={17} />
                 View My Profile
@@ -850,8 +870,8 @@ export default function AccountPage() {
         </div>
 
         {/* PROFILE CARD */}
-        <div className="mb-6 overflow-hidden rounded-3xl border border-[#dce3e7] bg-white shadow-sm">
-          <div className="bg-[#102f46] px-6 py-7 sm:px-8">
+        <div className="mb-7 overflow-hidden rounded-[28px] border border-[#e3ebe6] bg-white shadow-[0_10px_35px_rgba(16,47,70,0.055)]">
+          <div className="bg-gradient-to-r from-[#102f46] to-[#164d4b] px-6 py-7 sm:px-8">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#e9b949] text-xl font-bold text-[#102f46]">
@@ -873,9 +893,9 @@ export default function AccountPage() {
             </div>
           </div>
 
-          <div className="grid gap-4 p-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-4">
             {/* SAVED HOMES */}
-            <div className="rounded-2xl bg-[#f5f7f8] p-5">
+            <div className="rounded-2xl border border-[#e8efea] bg-[#f8faf8] p-5 transition hover:border-[#cfe2d7]">
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#102f46] text-white">
                 <Heart size={19} />
               </div>
@@ -890,7 +910,7 @@ export default function AccountPage() {
             </div>
 
             {/* ENQUIRIES */}
-            <div className="rounded-2xl bg-[#f5f7f8] p-5">
+            <div className="rounded-2xl border border-[#e8efea] bg-[#f8faf8] p-5 transition hover:border-[#cfe2d7]">
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#102f46] text-white">
                 <FileText size={19} />
               </div>
@@ -905,7 +925,7 @@ export default function AccountPage() {
             </div>
 
             {/* MESSAGES */}
-            <div className="rounded-2xl bg-[#f5f7f8] p-5">
+            <div className="rounded-2xl border border-[#e8efea] bg-[#f8faf8] p-5 transition hover:border-[#cfe2d7]">
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#102f46] text-white">
                 <MessageSquare size={19} />
               </div>
@@ -921,7 +941,7 @@ export default function AccountPage() {
 
             {/* LIFETIME RENT DISCOUNT — TENANTS ONLY */}
             {userRole === "tenant" && (
-              <div className="rounded-2xl bg-[#f5f7f8] p-5">
+              <div className="rounded-2xl border border-[#e8efea] bg-[#f8faf8] p-5 transition hover:border-[#cfe2d7]">
                 <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#102f46] text-white">
                   <Trophy size={19} />
                 </div>
@@ -937,16 +957,16 @@ export default function AccountPage() {
         </div>
 
         {/* QUICK ACTIONS */}
-        <div className="mb-6">
-          <h2 className="mb-4 text-xl font-bold">
+        <div className="mb-7">
+          <div className="mb-4 flex items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[#087b62]">Make progress</p><h2 className="mt-1 text-xl font-bold sm:text-2xl">
             Quick Actions
-          </h2>
+          </h2></div><p className="hidden text-sm text-[#84938b] sm:block">Your most-used shortcuts</p></div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {/* FIND HOMES */}
             <button
               onClick={goHome}
-              className="group rounded-3xl border border-[#dce3e7] bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              className="group rounded-[24px] border border-[#e3ebe6] bg-white p-6 text-left shadow-[0_6px_24px_rgba(16,47,70,0.035)] transition duration-200 hover:-translate-y-1 hover:border-[#b9d9c8] hover:shadow-[0_14px_32px_rgba(16,47,70,0.08)]"
             >
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8f0f4] text-[#102f46]">
                 <Search size={21} />
@@ -975,7 +995,7 @@ export default function AccountPage() {
                     behavior: "smooth",
                   })
               }
-              className="group rounded-3xl border border-[#dce3e7] bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              className="group rounded-[24px] border border-[#e3ebe6] bg-white p-6 text-left shadow-[0_6px_24px_rgba(16,47,70,0.035)] transition duration-200 hover:-translate-y-1 hover:border-[#b9d9c8] hover:shadow-[0_14px_32px_rgba(16,47,70,0.08)]"
             >
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#fff4d6] text-[#9a7010]">
                 <Heart size={21} />
@@ -998,7 +1018,7 @@ export default function AccountPage() {
             {/* MESSAGES */}
             <button
               onClick={() => router.push("/messages")}
-              className="group rounded-3xl border border-[#dce3e7] bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              className="group rounded-[24px] border border-[#e3ebe6] bg-white p-6 text-left shadow-[0_6px_24px_rgba(16,47,70,0.035)] transition duration-200 hover:-translate-y-1 hover:border-[#b9d9c8] hover:shadow-[0_14px_32px_rgba(16,47,70,0.08)]"
             >
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8f4ed] text-[#28734b]">
                 <MessageSquare size={21} />
@@ -1025,7 +1045,7 @@ export default function AccountPage() {
                   "SPATDEL Escrow will be connected here when the payment system is built."
                 );
               }}
-              className="group rounded-3xl border border-[#dce3e7] bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              className="group rounded-[24px] border border-[#e3ebe6] bg-white p-6 text-left shadow-[0_6px_24px_rgba(16,47,70,0.035)] transition duration-200 hover:-translate-y-1 hover:border-[#b9d9c8] hover:shadow-[0_14px_32px_rgba(16,47,70,0.08)]"
             >
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8f0f4] text-[#102f46]">
                 <Wallet size={21} />
@@ -1050,7 +1070,7 @@ export default function AccountPage() {
         {/* SAVED HOMES */}
         <div
           id="saved-homes"
-          className="mb-6 rounded-3xl border border-[#dce3e7] bg-white p-6 shadow-sm sm:p-7"
+          className="mb-7 rounded-[28px] border border-[#e3ebe6] bg-white p-6 shadow-[0_10px_35px_rgba(16,47,70,0.045)] sm:p-8"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>

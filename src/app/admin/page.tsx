@@ -1178,13 +1178,55 @@ export default function AdminDashboard() {
               onSubmit={(event) => { event.preventDefault(); void createCommunity(); }}
               className="h-fit rounded-xl border border-[#102f46]/10 bg-[#f8f7f2] p-4"
             >
-              <h3 className="font-black">Create a community</h3>
-              <p className="mt-1 text-xs leading-5 text-[#71808a]">Create the community first so an approved chairman can be assigned to it.</p>
-              <div className="mt-4 space-y-3">
-                <input list="spatdel-admin-countries" value={newCommunityCountry} onChange={(event) => setNewCommunityCountry(event.target.value)} placeholder="Search or enter any country" required className="w-full rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]" /><datalist id="spatdel-admin-countries">{SPATDEL_COUNTRIES.map((country) => <option key={country} value={country} />)}</datalist>
-                <input list="spatdel-admin-regions" value={newCommunityState} onChange={(event) => setNewCommunityState(event.target.value)} placeholder="Search or enter state / region" required className="w-full rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]" /><datalist id="spatdel-admin-regions">{newCommunityRegions.map((region) => <option key={region} value={region} />)}</datalist>
-                <input list="spatdel-admin-lga-options" value={newCommunityLga} onChange={(event) => setNewCommunityLga(event.target.value)} placeholder="Choose or enter district / county / LGA" required className="w-full rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]" /><datalist id="spatdel-admin-lga-options">{[...new Set(chairmanApplications.filter((application) => normalizeCommunityLocation(application.country) === normalizeCommunityLocation(newCommunityCountry) && normalizeCommunityLocation(application.state) === normalizeCommunityLocation(newCommunityState)).map((application) => application.local_government.trim()).filter(Boolean))].map((lga) => <option key={lga} value={lga} />)}</datalist>
-                <input value={newCommunityName} onChange={(event) => setNewCommunityName(event.target.value)} placeholder="Community / estate / neighbourhood" required className="w-full rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]" />
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-black text-[#102f46]">Create a community</h3>
+                  <p className="mt-1 text-xs leading-5 text-[#71808a]">Add the community's identity, location and essential information before assigning a chairman.</p>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#e4f5ee] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#087b62]">New community</span>
+              </div>
+
+              <div className="mt-5 space-y-4">
+                <div>
+                  <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[#087b62]">Community details</p>
+                  <label className="mb-1.5 block text-xs font-semibold text-[#344b58]">Community name <span className="text-red-500">*</span></label>
+                  <input value={newCommunityName} onChange={(event) => setNewCommunityName(event.target.value)} placeholder="e.g. Ijegun–Ikotun" required className="w-full rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]" />
+                  <label className="mb-1.5 mt-3 block text-xs font-semibold text-[#344b58]">About this community</label>
+                  <textarea value={newCommunityDescription} onChange={(event) => setNewCommunityDescription(event.target.value)} placeholder="A short description of the community..." rows={3} className="w-full resize-y rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]" />
+                </div>
+
+                <div className="border-t border-[#102f46]/10 pt-4">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[#087b62]">Location</p>
+                  <label className="mb-1.5 block text-xs font-semibold text-[#344b58]">Country <span className="text-red-500">*</span></label>
+                  <input list="spatdel-admin-countries" value={newCommunityCountry} onChange={(event) => setNewCommunityCountry(event.target.value)} placeholder="Search or enter any country" required className="w-full rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]" />
+                  <datalist id="spatdel-admin-countries">{SPATDEL_COUNTRIES.map((country) => <option key={country} value={country} />)}</datalist>
+
+                  <label className="mb-1.5 mt-3 block text-xs font-semibold text-[#344b58]">State / region <span className="text-red-500">*</span></label>
+                  <input list="spatdel-admin-regions" value={newCommunityState} onChange={(event) => setNewCommunityState(event.target.value)} placeholder="Search or enter state / region" required className="w-full rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]" />
+                  <datalist id="spatdel-admin-regions">{newCommunityRegions.map((region) => <option key={region} value={region} />)}</datalist>
+
+                  <label className="mb-1.5 mt-3 block text-xs font-semibold text-[#344b58]">Local government / district <span className="text-red-500">*</span></label>
+                  <input list="spatdel-admin-lga-options" value={newCommunityLga} onChange={(event) => setNewCommunityLga(event.target.value)} placeholder="Choose or enter district / county / LGA" required className="w-full rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]" />
+                  <datalist id="spatdel-admin-lga-options">{[...new Set(chairmanApplications.filter((application) => normalizeCommunityLocation(application.country) === normalizeCommunityLocation(newCommunityCountry) && normalizeCommunityLocation(application.state) === normalizeCommunityLocation(newCommunityState)).map((application) => application.local_government.trim()).filter(Boolean))].map((lga) => <option key={lga} value={lga} />)}</datalist>
+
+                  <label className="mb-1.5 mt-3 block text-xs font-semibold text-[#344b58]">Full address <span className="font-normal text-[#71808a]">(optional)</span></label>
+                  <input value={newCommunityAddress} onChange={(event) => setNewCommunityAddress(event.target.value)} placeholder="Street, landmark or area" className="w-full rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]" />
+                </div>
+
+                <div className="border-t border-[#102f46]/10 pt-4">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-wide text-[#087b62]">Additional information</p>
+                  <label className="mb-1.5 block text-xs font-semibold text-[#344b58]">Contact phone <span className="font-normal text-[#71808a]">(optional)</span></label>
+                  <input type="tel" value={newCommunityPhone} onChange={(event) => setNewCommunityPhone(event.target.value)} placeholder="Community contact number" className="w-full rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]" />
+                  <label className="mb-1.5 mt-3 block text-xs font-semibold text-[#344b58]">Community rules <span className="font-normal text-[#71808a]">(optional)</span></label>
+                  <textarea value={newCommunityRules} onChange={(event) => setNewCommunityRules(event.target.value)} placeholder="Add guidelines residents should follow..." rows={3} className="w-full resize-y rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]" />
+                  <label className="mb-1.5 mt-3 block text-xs font-semibold text-[#344b58]">Visibility</label>
+                  <select value={newCommunityStatus} onChange={(event) => setNewCommunityStatus(event.target.value as "active" | "inactive")} className="w-full rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-[#087b62]">
+                    <option value="active">Active — visible to members</option>
+                    <option value="inactive">Inactive — hidden from members</option>
+                  </select>
+                  <p className="mt-1.5 text-[11px] leading-4 text-[#71808a]">You can change this setting later from the community management list.</p>
+                </div>
+
                 <button type="submit" disabled={creatingCommunity} className="w-full rounded-lg bg-[#102f46] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#174763] disabled:opacity-50">
                   {creatingCommunity ? "Creating..." : "Create community"}
                 </button>

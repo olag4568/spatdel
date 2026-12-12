@@ -696,6 +696,14 @@ export default function AdminDashboard() {
         return;
       }
 
+      const approvedApplicant = users.find((item) => item.id === application.user_id);
+      setChairmanAssignments((current) => current.some((item) => item.community_id === communityId && item.chairman_id === application.user_id) ? current : [...current, {
+        id: `${communityId}-${application.user_id}`,
+        community_id: communityId,
+        chairman_id: application.user_id,
+        chairman_name: approvedApplicant?.full_name || application.applicant_name || "SPATDEL chairman",
+        chairman_email: approvedApplicant?.email || application.applicant_email || null,
+      }]);
       setSuccess("Chairman application approved and community assigned.");
     } else {
       setSuccess("Chairman application rejected.");

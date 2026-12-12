@@ -78,6 +78,10 @@ body {
   }
 }
 
+.spatdel-page-container--wide {
+  max-width: 72rem;
+}
+
 .spatdel-page-container--narrow {
   max-width: 64rem;
 }

@@ -178,7 +178,7 @@ export default function ChairmanDashboard() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
-        <div className="spatdel-page-container flex items-center justify-between gap-4 py-4 sm:px-6 lg:px-8">
+        <div className="spatdel-page-container flex items-center justify-between gap-4 py-4">
           <button onClick={() => router.push("/")} className="flex items-center gap-3 text-left">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-700 text-white"><Building2 className="h-6 w-6" /></span>
             <span><span className="block text-xl font-bold tracking-tight">SPATDEL</span><span className="block text-xs text-slate-500">Community chairman portal</span></span>
@@ -191,7 +191,7 @@ export default function ChairmanDashboard() {
         </div>
       </header>
 
-      <div className="spatdel-page-container py-8 sm:px-6 lg:px-8">
+      <div className="spatdel-page-container py-8">
         <section className="overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-900 to-emerald-700 p-6 text-white sm:p-8">
           <p className="text-sm font-medium text-emerald-100">CHAIRMAN DASHBOARD</p>
           <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Welcome, {profile?.full_name?.trim() || "Chairman"}</h1>

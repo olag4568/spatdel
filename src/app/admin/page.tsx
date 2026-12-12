@@ -765,7 +765,7 @@ export default function AdminDashboard() {
     <main className="min-h-screen bg-[#f8f7f2] text-[#102f46]">
       {/* HEADER */}
       <header className="border-b border-[#102f46]/10 bg-white">
-        <div className="spatdel-page-container flex h-[76px] items-center justify-between sm:px-8">
+        <div className="spatdel-page-container flex h-[76px] items-center justify-between">
           <div className="flex items-center gap-4">
             <button
               onClick={() => router.push("/")}
@@ -817,7 +817,7 @@ export default function AdminDashboard() {
       </header>
 
       {/* CONTENT */}
-      <section className="spatdel-page-container py-8 sm:px-8">
+      <section className="spatdel-page-container py-8">
         {/* TITLE */}
         <div className="mb-8">
           <div className="flex items-center gap-2 text-sm text-[#71808a]">

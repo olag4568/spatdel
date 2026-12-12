@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Camera, LoaderCircle, Save, UserRound, Menu, X, Compass } from "lucide-react";
+import { ArrowLeft, Camera, LoaderCircle, Save, UserRound, Menu, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type MemberProfile = {

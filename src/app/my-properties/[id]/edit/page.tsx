@@ -11,7 +11,7 @@ type PropertyRecord = {
   power: string; power_hours: string | null; location: string; type: string;
   listing_purpose: "rent" | "sale"; description: string | null;
   approval_status: "rejected" | "changes_requested" | "pending" | "approved";
-  submitted_by: string;
+  submitted_by: string; review_note: string | null;
 };
 
 const MAX_PHOTOS = 5;
@@ -52,7 +52,7 @@ export default function EditMyPropertyPage() {
       if (authError || !auth.user) { router.replace("/login"); return; }
       const { data, error: queryError } = await supabase
         .from("properties")
-        .select("id,title,price,beds,baths,sqm,image,images,flood,flood_risk,power,power_hours,location,type,listing_purpose,description,approval_status,submitted_by")
+        .select("id,title,price,beds,baths,sqm,image,images,flood,flood_risk,power,power_hours,location,type,listing_purpose,description,approval_status,submitted_by,review_note")
         .eq("id", propertyId)
         .eq("submitted_by", auth.user.id)
         .maybeSingle();

@@ -218,7 +218,7 @@ export default function ChairmanApplicationPage() {
               </div>
             </div>
             <p className="mt-5 text-sm leading-6 text-[#61736e]">
-              Your application for <strong>{application.community_name}</strong> has {application.status === "approved" ? "been approved. An administrator will complete or confirm your community appointment." : "been received and is awaiting administrator review."}
+              Your application for <strong>{application.community_name}</strong> has {application.status === "approved" ? "been approved, and you have been assigned as chairman of this community." : "been received and is awaiting administrator review."}
             </p>
             {application.review_note && <p className="mt-4 rounded-xl bg-[#f8f7f2] p-4 text-sm leading-6">Administrator note: {application.review_note}</p>}
             <button onClick={() => router.push("/communities")} className="mt-6 rounded-xl bg-[#102f46] px-5 py-3 text-sm font-bold text-white hover:bg-[#174763]">Return to communities</button>

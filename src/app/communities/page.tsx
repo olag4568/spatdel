@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Clock3, MapPin, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -10,7 +10,7 @@ type Membership = { community_id: string; status: "active" | "pending" | "suspen
 
 export default function CommunitiesPage() {
   const router = useRouter();
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const [communities, setCommunities] = useState<Community[]>([]);
   const [memberships, setMemberships] = useState<Record<string, Membership["status"]>>({});
   const [loading, setLoading] = useState(true);

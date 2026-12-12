@@ -85,7 +85,7 @@ export default function EditMyPropertyPage() {
     }
     void load();
     return () => { active = false; };
-  });
+  }, []);
 
   function handlePhotoChange(files: FileList | null) {
     if (!files) return;

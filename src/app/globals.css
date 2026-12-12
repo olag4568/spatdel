@@ -57,3 +57,31 @@ body {
     gap: 1rem 0;
   }
 }
+
+
+/* Shared SPATDEL page gutters and content width */
+.spatdel-page-container {
+  width: calc(100% - 2rem);
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .spatdel-page-container {
+    width: calc(100% - 3rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .spatdel-page-container {
+    width: calc(100% - 4rem);
+  }
+}
+
+.spatdel-page-container--narrow {
+  max-width: 64rem;
+}
+
+.spatdel-page-container--compact {
+  max-width: 56rem;
+}

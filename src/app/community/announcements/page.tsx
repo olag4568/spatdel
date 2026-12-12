@@ -52,7 +52,7 @@ export default function CommunityAnnouncementsPage() {
     }
     const availableCommunities = (communityRows || []) as Community[];
     setCommunities(availableCommunities);
-    if (availableCommunities.length && !selectedCommunity) setSelectedCommunity(availableCommunities[0].id);
+    if (availableCommunities.length) setSelectedCommunity((current) => current || availableCommunities[0].id);
 
     const { data: announcementRows, error: announcementError } = await supabase
       .from("community_announcements")

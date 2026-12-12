@@ -166,7 +166,7 @@ export default function EditProfilePage() {
   return (
     <main className="min-h-screen bg-[radial-gradient(ellipse_at_top,_#e4f2ec_0%,_#f7f8f5_42%,_#f4f6f7_100%)] text-[#102f46]">
       <header className="sticky top-0 z-30 border-b border-[#102f46]/10 bg-[#fbfcfa]/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between px-4 py-3 sm:px-7">
+        <div className="spatdel-page-container flex items-center justify-between py-3 sm:px-7">
           <button onClick={() => router.push("/")} aria-label="SPATDEL home" className="flex shrink-0 items-center"><img src="/spatdel.png" alt="SPATDEL" className="h-12 w-auto object-contain sm:h-14" /></button>
           <nav className="hidden items-center gap-8 lg:flex">
             <button onClick={() => router.push("/")} className="text-sm font-semibold text-[#52636b] transition hover:text-[#087b62]">Find homes</button>
@@ -187,7 +187,7 @@ export default function EditProfilePage() {
         </div></div>}
       </header>
 
-      <section className="mx-auto max-w-5xl px-4 py-7 sm:px-7 sm:py-10">
+      <section className="spatdel-page-container spatdel-page-container--narrow py-7 sm:px-7 sm:py-10">
         <div className="overflow-hidden rounded-[2rem] border border-white bg-white shadow-[0_24px_80px_-35px_rgba(16,47,70,0.28)]">
           <div className="bg-[linear-gradient(115deg,#073f36_0%,#087b62_58%,#8abca4_100%)] px-6 py-8 text-white sm:px-9 sm:py-10"><span className="text-xs font-extrabold tracking-[0.2em] text-white/70">YOUR SPATDEL IDENTITY</span><h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Make your profile yours</h1><p className="mt-2 max-w-xl text-sm leading-6 text-white/80">A clear introduction helps the SPATDEL community recognise and connect with you.</p></div>
           <div className="p-5 sm:p-9">

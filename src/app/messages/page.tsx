@@ -630,7 +630,7 @@ function MessagesContent() {
   return (
     <main className="min-h-screen bg-[#f8f7f2] text-[#102f46]">
       <header className="border-b border-[#102f46]/10 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-7">
+        <div className="spatdel-page-container flex items-center justify-between py-4 sm:px-7">
           <div className="flex items-center gap-3">
             <img src="/spatdel.png" alt="SPATDEL" className="h-11 w-auto object-contain" />
             <div><p className="font-bold">SPATDEL Messages</p><p className="text-xs text-[#687987]">Signed in as {roleLabel(myProfile?.role ?? "member")}</p></div>
@@ -644,7 +644,7 @@ function MessagesContent() {
         </div>
       </header>
 
-      <section className="mx-auto max-w-7xl px-3 py-5 sm:px-6 sm:py-7">
+      <section className="spatdel-page-container py-5 sm:px-6 sm:py-7">
         {error && <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-700">{error}</div>}
         {notice && <div role="status" className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{notice}</div>}
 

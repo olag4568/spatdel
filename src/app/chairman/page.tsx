@@ -8,6 +8,7 @@ import {
   CalendarDays,
   CheckCircle2,
   ClipboardList,
+  Crown,
   FileText,
   Home,
   LoaderCircle,
@@ -34,6 +35,12 @@ type Community = {
 };
 
 const modules = [
+  {
+    title: "Leadership team",
+    description: "Invite active residents, manage appointments and coordinate your community leadership team.",
+    icon: Crown,
+    href: "/chairman/leadership",
+  },
   {
     title: "Residents",
     description: "View and manage residents in your assigned community.",

@@ -397,7 +397,7 @@ export default function AgentDashboard() {
   return (
     <main className="min-h-screen bg-[#f3f7f4] text-[#17382e]">
       <header className="sticky top-0 z-30 border-b border-[#e3ebe6] bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-7 lg:px-10">
+        <div className="spatdel-page-container flex items-center justify-between gap-4 py-3.5 sm:px-7 lg:px-10">
           <div className="flex items-center gap-3">
             <img src="/spatdel.png" alt="SPATDEL" className="h-12 w-auto object-contain" />
             <div className="hidden border-l border-[#dce3e7] pl-3 sm:block">
@@ -414,7 +414,7 @@ export default function AgentDashboard() {
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-7xl items-start gap-7 px-4 py-8 sm:px-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)] lg:px-10 lg:py-10">
+      <section className="spatdel-page-container grid items-start gap-7 py-8 sm:px-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)] lg:px-10 lg:py-10">
         <div>
           <div className="relative isolate mb-7 overflow-hidden rounded-[1.8rem] bg-[#123d31] px-6 py-8 text-white shadow-[0_18px_55px_-30px_rgba(18,61,49,0.65)] sm:px-8 sm:py-9">
             <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full border border-white/10" />

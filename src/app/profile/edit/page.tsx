@@ -172,10 +172,9 @@ export default function EditProfilePage() {
       </header>
 
       <section className="mx-auto max-w-5xl px-4 py-7 sm:px-7 sm:py-10">
-        <div className="overflow-hidden rounded-[2rem] border border-white bg-white shadow-[0_24px_80px_-35px_rgba(16,47,70,0.28)]">\n          <div className="bg-[linear-gradient(115deg,#073f36_0%,#087b62_58%,#8abca4_100%)] px-6 py-8 text-white sm:px-9 sm:py-10"><span className="text-xs font-extrabold tracking-[0.2em] text-white/70">YOUR SPATDEL IDENTITY</span><h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Make your profile yours</h1><p className="mt-2 max-w-xl text-sm leading-6 text-white/80">A clear introduction helps the SPATDEL community recognise and connect with you.</p></div>\n          <div className="p-5 sm:p-9">
-          <h1 className="text-2xl font-black">Make your profile yours</h1>
-          <p className="mt-2 text-sm leading-6 text-[#687987]">Choose a username people can search, add a photo, and introduce yourself.</p>
-
+        <div className="overflow-hidden rounded-[2rem] border border-white bg-white shadow-[0_24px_80px_-35px_rgba(16,47,70,0.28)]">
+          <div className="bg-[linear-gradient(115deg,#073f36_0%,#087b62_58%,#8abca4_100%)] px-6 py-8 text-white sm:px-9 sm:py-10"><span className="text-xs font-extrabold tracking-[0.2em] text-white/70">YOUR SPATDEL IDENTITY</span><h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Make your profile yours</h1><p className="mt-2 max-w-xl text-sm leading-6 text-white/80">A clear introduction helps the SPATDEL community recognise and connect with you.</p></div>
+          <div className="p-5 sm:p-9">
           {error && <div role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
           {notice && <div role="status" className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</div>}
 
@@ -208,7 +207,7 @@ export default function EditProfilePage() {
               <input id="location" value={location} onChange={(e) => setLocation(e.target.value)} maxLength={120} className="w-full rounded-xl border border-[#d5dde2] px-4 py-3 text-sm outline-none focus:border-[#087b62]" placeholder="e.g. Yaba, Lagos" />
               <p className="mt-1.5 text-xs text-[#687987]">Use your area or city, not your exact home address.</p>
             </div>
-            <div>
+            <div className="md:col-span-2">
               <div className="mb-2 flex items-center justify-between"><label htmlFor="bio" className="text-sm font-bold">Bio</label><span className="text-xs text-[#687987]">{bio.length}/280</span></div>
               <textarea id="bio" value={bio} onChange={(e) => setBio(e.target.value)} maxLength={280} rows={4} className="w-full resize-y rounded-2xl border border-[#dce5df] bg-white px-4 py-3.5 text-sm leading-6 outline-none transition placeholder:text-[#a0aaa5] focus:border-[#087b62] focus:ring-4 focus:ring-[#087b62]/10" placeholder="Tell the SPATDEL community a little about yourself..." />
             </div>
@@ -217,6 +216,7 @@ export default function EditProfilePage() {
               {uploading ? "Uploading photo..." : saving ? "Saving profile..." : "Save profile"}
             </button>
           </form>
+          </div>
         </div>
       </section>
     </main>

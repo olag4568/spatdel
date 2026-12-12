@@ -1087,7 +1087,7 @@ export default function Home() {
     <main className="min-h-screen bg-[#f8f7f2] text-[#102f46]">
       {/* NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-[#102f46]/10 bg-[#f8f7f2]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between px-5 py-3 sm:px-8">
+        <div className="spatdel-page-container flex items-center justify-between py-3 sm:px-8">
           <button
             onClick={() =>
               scrollToSection("top")
@@ -1427,7 +1427,7 @@ export default function Home() {
       {/* HERO */}
       <section
         id="top"
-        className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 sm:py-24"
+        className="spatdel-page-container py-16 sm:px-8 sm:py-24"
       >
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
@@ -1678,7 +1678,7 @@ export default function Home() {
       {(!authLoading && (!user || (!roleLoading && userRole === "tenant"))) && (
       <section
         id="spin"
-        className="mx-auto max-w-[1280px] px-5 py-24 sm:px-8"
+        className="spatdel-page-container py-24 sm:px-8"
       >
         <div className="rounded-2xl border border-[#19b87a]/50 bg-white p-6 shadow-sm sm:p-10">
           <div className="mb-10 max-w-[750px]">
@@ -1882,7 +1882,7 @@ export default function Home() {
       {/* PROPERTIES */}
       <section
         id="homes"
-        className="mx-auto max-w-[1280px] px-5 pb-24 sm:px-8"
+        className="spatdel-page-container pb-24 sm:px-8"
       >
         <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
@@ -2127,7 +2127,7 @@ export default function Home() {
         id="community"
         className="bg-[#eef5f1]"
       >
-        <div className="mx-auto max-w-[1280px] px-5 py-24 sm:px-8">
+        <div className="spatdel-page-container py-24 sm:px-8">
           <div className="max-w-[680px]">
             <span className="rounded-md bg-white px-3 py-1 text-[9px] font-bold uppercase tracking-wide text-[#087b62]">
               Community Pulse
@@ -2237,7 +2237,7 @@ export default function Home() {
         id="security"
         className="bg-[#102f46] text-white"
       >
-        <div className="mx-auto max-w-[1280px] px-5 py-24 sm:px-8">
+        <div className="spatdel-page-container py-24 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div>
               <span className="rounded-md bg-white/10 px-3 py-1 text-[9px] font-bold uppercase tracking-wide text-[#19e58f]">
@@ -2334,7 +2334,7 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-[1280px] px-5 py-24 sm:px-8">
+      <section className="spatdel-page-container py-24 sm:px-8">
         <div className="overflow-hidden rounded-2xl bg-[#f05a00] px-7 py-14 text-center text-white sm:px-12">
           <h2 className="text-3xl font-black sm:text-5xl">
             Find a home you can actually trust.
@@ -2360,7 +2360,7 @@ export default function Home() {
 
       {/* FOOTER */}
       <footer className="bg-[#020709] text-white">
-        <div className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8">
+        <div className="spatdel-page-container py-16 sm:px-8">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
             <div className="lg:col-span-2">
               <div className="flex items-center">

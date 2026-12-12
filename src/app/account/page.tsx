@@ -84,6 +84,7 @@ export default function AccountPage() {
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [unreadNotificationCount, setUnreadNotificationCount] = useState(0);
 
   // USER ROLE
   const [userRole, setUserRole] =
@@ -197,6 +198,40 @@ export default function AccountPage() {
       subscription.unsubscribe();
     };
   }, [router, supabase]);
+
+  // LOAD UNREAD NOTIFICATION COUNT
+  useEffect(() => {
+    if (!user?.id) {
+      setUnreadNotificationCount(0);
+      return;
+    }
+
+    let active = true;
+
+    async function loadUnreadNotificationCount() {
+      const { count, error } = await supabase
+        .from("spatdel_notifications")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .is("read_at", null);
+
+      if (!active) return;
+
+      if (error) {
+        console.error("Failed to load unread notification count:", error);
+        setUnreadNotificationCount(0);
+        return;
+      }
+
+      setUnreadNotificationCount(count ?? 0);
+    }
+
+    void loadUnreadNotificationCount();
+
+    return () => {
+      active = false;
+    };
+  }, [user, supabase]);
 
   // LOAD THE TENANT'S LIFETIME SPIN REWARD
   useEffect(() => {
@@ -784,7 +819,7 @@ export default function AccountPage() {
             <button onClick={goHome} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Find homes</button>
             <button onClick={() => router.push("/community")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Community</button>
             <button onClick={() => router.push("/messages")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Messages</button>
-            <button onClick={() => router.push("/notifications")} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]"><Bell size={15} /> Notifications</button>
+            <button onClick={() => router.push("/notifications")} className="relative inline-flex items-center gap-1.5 text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]"><Bell size={15} /> Notifications{unreadNotificationCount > 0 && <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-[#d94b4b] px-1.5 py-0.5 text-[10px] font-extrabold leading-none text-white">{unreadNotificationCount > 99 ? "99+" : unreadNotificationCount}</span>}</button>
             <button onClick={() => router.push("/profile/edit")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Profile</button>
           </nav>
           <div className="hidden items-center gap-3 md:flex">
@@ -805,7 +840,7 @@ export default function AccountPage() {
               <button onClick={() => { goHome(); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Find homes</button>
               <button onClick={() => { router.push("/community"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Community</button>
               <button onClick={() => { router.push("/messages"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Messages</button>
-              <button onClick={() => { router.push("/notifications"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Notifications</button>
+              <button onClick={() => { router.push("/notifications"); setMobileNavOpen(false); }} className="flex items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]"><span>Notifications</span>{unreadNotificationCount > 0 && <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-[#d94b4b] px-1.5 py-1 text-[10px] font-extrabold leading-none text-white">{unreadNotificationCount > 99 ? "99+" : unreadNotificationCount}</span>}</button>
               <button onClick={() => { router.push("/profile/edit"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Profile settings</button>
               <button onClick={() => { router.push("/agent"); setMobileNavOpen(false); }} className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#087b62] px-4 py-3 text-sm font-bold text-white"><Home size={16} /> Post a property</button>
               <button onClick={handleSignOut} disabled={signingOut} className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-red-600 hover:bg-red-50"><LogOut size={16} /> {signingOut ? "Signing out..." : "Sign out"}</button>

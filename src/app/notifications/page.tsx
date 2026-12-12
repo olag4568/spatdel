@@ -91,7 +91,7 @@ export default function NotificationsPage() {
 
   async function openItem(item: Notice) {
     if (!item.read_at) await markRead(item);
-    const routes = ["/my-properties", "/messages", "/community", "/account"];
+    const routes = ["/my-properties", "/messages", "/community", "/community/announcements", "/account"];
     router.push(routes.includes(item.href) ? item.href : "/account");
   }
 

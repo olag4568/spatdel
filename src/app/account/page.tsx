@@ -784,6 +784,7 @@ export default function AccountPage() {
             <button onClick={goHome} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Find homes</button>
             <button onClick={() => router.push("/community")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Community</button>
             <button onClick={() => router.push("/messages")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Messages</button>
+            <button onClick={() => router.push("/notifications")} className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]"><Bell size={15} /> Notifications</button>
             <button onClick={() => router.push("/profile/edit")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Profile</button>
           </nav>
           <div className="hidden items-center gap-3 md:flex">
@@ -804,6 +805,7 @@ export default function AccountPage() {
               <button onClick={() => { goHome(); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Find homes</button>
               <button onClick={() => { router.push("/community"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Community</button>
               <button onClick={() => { router.push("/messages"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Messages</button>
+              <button onClick={() => { router.push("/notifications"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Notifications</button>
               <button onClick={() => { router.push("/profile/edit"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Profile settings</button>
               <button onClick={() => { router.push("/agent"); setMobileNavOpen(false); }} className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#087b62] px-4 py-3 text-sm font-bold text-white"><Home size={16} /> Post a property</button>
               <button onClick={handleSignOut} disabled={signingOut} className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-red-600 hover:bg-red-50"><LogOut size={16} /> {signingOut ? "Signing out..." : "Sign out"}</button>
@@ -1748,8 +1750,7 @@ export default function AccountPage() {
                 </h2>
 
                 <p className="mt-1 text-sm text-[#738391]">
-                  Important property updates and replies will
-                  appear here when notifications are connected.
+                  Property review decisions and new messages are collected in your notification inbox.
                 </p>
               </div>
             </div>
@@ -1761,6 +1762,7 @@ export default function AccountPage() {
           </div>
         </div>
 
+            <button onClick={() => router.push("/notifications")} className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#102f46] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#183d57]"><Bell size={15} /> Open notification inbox <ChevronRight size={15} /></button>
         {/* SIGN OUT */}
         <div className="mt-8 flex justify-center">
           <button

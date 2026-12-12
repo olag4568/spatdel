@@ -977,7 +977,7 @@ export default function AdminDashboard() {
             <div className="rounded-2xl bg-[#f2effb] p-4"><p className="text-xs font-semibold text-[#6851a5]">Pending chairman requests</p><p className="mt-2 text-3xl font-black tabular-nums text-[#6851a5]">{chairmanApplications.filter((application) => application.status === "pending").length}</p><p className="mt-1 text-xs text-[#71808a]">Awaiting review and assignment</p></div>
           </div>
           <div className="mt-5 border-t border-[#e8eeeb] pt-4">
-            <div className="flex items-center justify-between gap-3"><h3 className="text-sm font-extrabold text-[#102f46]">Recently available communities</h3><span className="text-xs text-[#71808a]">{communities.filter((community) => community.status === "active").length} active</span></div>
+            <div className="flex items-center justify-between gap-3"><h3 className="text-sm font-extrabold text-[#102f46]">Active communities</h3><span className="text-xs text-[#71808a]">{communities.filter((community) => community.status === "active").length} active</span></div>
             {communities.filter((community) => community.status === "active").length === 0 ? (
               <div className="mt-3 flex flex-col items-start gap-3 rounded-2xl border border-dashed border-[#cbd9d1] bg-[#f8fbf9] p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div><p className="text-sm font-bold text-[#102f46]">Your first community is waiting to be created.</p><p className="mt-1 text-xs leading-5 text-[#71808a]">Create Ijegun–Ikotun to begin setting up community membership, announcements and local activity.</p></div>

@@ -162,12 +162,12 @@ export default function EditMyPropertyPage() {
   return (
     <main className="min-h-screen bg-[#f3f7f4] text-[#17382e]">
       <header className="sticky top-0 z-20 border-b border-[#e2eae5] bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5 sm:px-7">
+        <div className="spatdel-page-container spatdel-page-container--compact flex items-center justify-between py-3.5 sm:px-7">
           <img src="/spatdel.png" alt="SPATDEL" className="h-11 w-auto object-contain" />
           <button type="button" onClick={() => router.push("/my-properties")} className="inline-flex items-center gap-2 rounded-full border border-[#dce6df] px-4 py-2 text-sm font-bold"><ArrowLeft size={16} /> My properties</button>
         </div>
       </header>
-      <section className="mx-auto max-w-4xl px-4 py-8 sm:px-7">
+      <section className="spatdel-page-container spatdel-page-container--compact py-8 sm:px-7">
         <div className="rounded-[1.7rem] bg-[#123d31] p-6 text-white sm:p-8">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#bce5d1]">Listing correction</p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight">Update your property details.</h1>

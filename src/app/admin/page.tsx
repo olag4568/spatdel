@@ -146,6 +146,7 @@ export default function AdminDashboard() {
   const [assigningChairmanCommunityId, setAssigningChairmanCommunityId] = useState<string | null>(null);
   const [updatingMembershipId, setUpdatingMembershipId] = useState<string | null>(null);
   const [selectedCommunityByApplication, setSelectedCommunityByApplication] = useState<Record<string, string>>({});
+  const [reviewNoteByApplication, setReviewNoteByApplication] = useState<Record<string, string>>({});
   const [loadingChairmanApplications, setLoadingChairmanApplications] = useState(false);
   const [reviewingApplicationId, setReviewingApplicationId] = useState<string | null>(null);
   const [newCommunityName, setNewCommunityName] = useState("");
@@ -683,7 +684,7 @@ export default function AdminDashboard() {
         target_application_id: application.id,
         target_community_id: communityId || null,
         decision,
-        admin_note: null,
+        admin_note: reviewNoteByApplication[application.id]?.trim() || null,
       }
     );
 
@@ -1240,7 +1241,7 @@ export default function AdminDashboard() {
                 <div className="rounded-xl border border-dashed border-[#102f46]/15 p-8 text-center">
                   <Users className="mx-auto text-[#087b62]" size={26} />
                   <p className="mt-3 font-bold">No chairman applications yet.</p>
-                  <p className="mt-1 text-sm text-[#71808a]">New applications submitted through signup will appear here.</p>
+                  <p className="mt-1 text-sm text-[#71808a]">Applications submitted by active community members will appear here.</p>
                 </div>
               ) : chairmanApplications.map((application) => (
                 <article key={application.id} className="rounded-xl border border-[#102f46]/10 p-4">
@@ -1271,6 +1272,10 @@ export default function AdminDashboard() {
                       {communities.filter((community) => application.community_id ? community.id === application.community_id && community.status === "active" : communityMatchesApplication(community, application)).length === 0 && (
                         <div className="rounded-lg bg-amber-50 p-3"><p className="text-xs leading-5 text-amber-800">No active community matches this chairman's submitted location. Copy their location into the community form below.</p><button type="button" onClick={() => useChairmanApplicationLocation(application)} className="mt-2 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100">Use this chairman's location</button></div>
                       )}
+                      <label className="block text-xs font-bold text-[#71808a]">
+                        Optional note to applicant
+                        <textarea value={reviewNoteByApplication[application.id] || ""} onChange={(event) => setReviewNoteByApplication((current) => ({ ...current, [application.id]: event.target.value }))} rows={2} placeholder="Add feedback or a reason if you reject this application..." className="mt-1.5 w-full resize-y rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm font-normal text-[#102f46] outline-none focus:border-[#087b62]" />
+                      </label>
                       <div className="flex flex-wrap gap-2">
                         <button type="button" onClick={() => void reviewChairmanApplication(application, "approved")} disabled={reviewingApplicationId === application.id || communities.filter((community) => application.community_id ? community.id === application.community_id && community.status === "active" : communityMatchesApplication(community, application)).length === 0} className="rounded-lg bg-[#087b62] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#06644f] disabled:opacity-50">
                           {reviewingApplicationId === application.id ? "Saving..." : "Approve & assign"}

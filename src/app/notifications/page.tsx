@@ -20,12 +20,11 @@ function IconFor({ type }: { type: Notice["type"] }) {
 function timeLabel(value: string) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  const mins = Math.max(0, Math.floor((Date.now() - date.getTime()) / 60000));
-  if (mins < 1) return "Just now";
-  if (mins < 60) return `${mins}m ago`;
-  if (mins < 1440) return `${Math.floor(mins / 60)}h ago`;
-  if (mins < 10080) return `${Math.floor(mins / 1440)}d ago`;
-  return date.toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" });
+  return date.toLocaleDateString("en-NG", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 }
 
 export default function NotificationsPage() {
@@ -132,7 +131,7 @@ export default function NotificationsPage() {
         </div>
         <div className="mt-8 flex justify-center"><button onClick={() => router.push("/account")} className="rounded-full border border-[#d8e2dc] bg-white px-5 py-2.5 text-sm font-bold text-[#52675e]">Back to dashboard</button></div>
       </section>
-      <footer className="border-t border-[#dfe4e7] bg-[#102f46] px-5 py-7 text-center text-xs text-[#b9c8d2]">© {new Date().getFullYear()} SPATDEL. Smart Property &amp; Community.</footer>
+      <footer className="border-t border-[#dfe4e7] bg-[#102f46] px-5 py-7 text-center text-xs text-[#b9c8d2]">© 2026 SPATDEL. Smart Property &amp; Community.</footer>
     </main>
   );
 }

@@ -129,7 +129,7 @@ export default function EditMyPropertyPage() {
       }
       const finalImages = [...existingImages, ...uploaded];
       const formattedPrice = `₦${amount.toLocaleString("en-NG")} ${purpose === "sale" ? "total price" : pricePeriod}`;
-      const { error: updateError } = await supabase
+      const { data: updatedRow, error: updateError } = await supabase
         .from("properties")
         .update({
           title: title.trim(), price: formattedPrice, beds: numericBeds, baths: numericBaths,
@@ -145,7 +145,7 @@ export default function EditMyPropertyPage() {
         .select("id")
         .maybeSingle();
       if (updateError) throw new Error(updateError.message);
-      if (!data) throw new Error("This listing is no longer eligible for resubmission. Refresh My Properties and try again.");
+      if (!updatedRow) throw new Error("This listing is no longer eligible for resubmission. Refresh My Properties and try again.");
       setNotice("Your corrections have been submitted. The listing is now pending admin review.");
       setTimeout(() => router.push("/my-properties"), 900);
     } catch (err) {

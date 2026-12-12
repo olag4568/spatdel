@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, CheckCircle2, ImagePlus, LoaderCircle, MapPin, Save, Trash2, UploadCloud } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -43,7 +43,7 @@ export default function EditMyPropertyPage() {
   const [existingImages, setExistingImages] = useState<string[]>([]);
   const [newPhotos, setNewPhotos] = useState<File[]>([]);
 
-  useState(() => {
+  useEffect(() => {
     let active = true;
     async function load() {
       const { data: auth, error: authError } = await supabase.auth.getUser();
@@ -141,8 +141,11 @@ export default function EditMyPropertyPage() {
         })
         .eq("id", record.id)
         .eq("submitted_by", auth.user.id)
-        .in("approval_status", ["rejected", "changes_requested"]);
+        .in("approval_status", ["rejected", "changes_requested"])
+        .select("id")
+        .maybeSingle();
       if (updateError) throw new Error(updateError.message);
+      if (!data) throw new Error("This listing is no longer eligible for resubmission. Refresh My Properties and try again.");
       setNotice("Your corrections have been submitted. The listing is now pending admin review.");
       setTimeout(() => router.push("/my-properties"), 900);
     } catch (err) {

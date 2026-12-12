@@ -395,9 +395,9 @@ export default function AgentDashboard() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f7f2] text-[#102f46]">
-      <header className="border-b border-[#102f46]/10 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+    <main className="min-h-screen bg-[#f3f7f4] text-[#17382e]">
+      <header className="sticky top-0 z-30 border-b border-[#e3ebe6] bg-white/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-7 lg:px-10">
           <div className="flex items-center gap-3">
             <img src="/spatdel.png" alt="SPATDEL" className="h-12 w-auto object-contain" />
             <div className="hidden border-l border-[#dce3e7] pl-3 sm:block">
@@ -414,7 +414,7 @@ export default function AgentDashboard() {
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-6xl gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)]">
+      <section className="mx-auto grid max-w-7xl items-start gap-7 px-4 py-8 sm:px-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)] lg:px-10 lg:py-10">
         <div>
           <div className="mb-6">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#087b62]">SPATDEL listings</p>
@@ -427,7 +427,7 @@ export default function AgentDashboard() {
           {error && <div role="alert" className="mb-5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">{error}</div>}
           {notice && <div role="status" className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800"><CheckCircle2 className="mr-2 inline" size={17} />{notice}</div>}
 
-          <form onSubmit={handleSubmit} className="space-y-6 rounded-3xl border border-[#dce3e7] bg-white p-5 shadow-sm sm:p-7">
+          <form onSubmit={handleSubmit} className="space-y-6 rounded-[1.65rem] border border-[#e2eae5] bg-white p-5 shadow-[0_8px_30px_-24px_rgba(18,61,49,0.25)] sm:p-7">
             <div className="flex items-center gap-3 border-b border-[#edf0f2] pb-4">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8f0f4]"><Building2 size={21} /></div>
               <div><h2 className="font-bold">Property details</h2><p className="text-xs text-[#687987]">Fields marked required must be completed.</p></div>
@@ -513,7 +513,7 @@ export default function AgentDashboard() {
               <p className="mt-1">Your property will be saved as pending and will not appear in public search until an admin approves it. Add genuine photos when available; an admin may ask for photos before approval.</p>
             </div>
 
-            <button type="submit" disabled={submitting} className="flex w-full items-center justify-center gap-2 rounded-full bg-[#102f46] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#183d57] disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="submit" disabled={submitting} className="flex w-full items-center justify-center gap-2 rounded-full bg-[#087b62] px-5 py-4 text-sm font-bold text-white shadow-[0_12px_25px_-14px_rgba(8,123,98,0.8)] transition hover:-translate-y-0.5 hover:bg-[#066851] disabled:cursor-not-allowed disabled:opacity-60">
               {submitting ? <LoaderCircle className="animate-spin" size={17} /> : <Send size={17} />}
               {submitting ? "Submitting property..." : "Submit for admin approval"}
             </button>
@@ -521,7 +521,7 @@ export default function AgentDashboard() {
         </div>
 
         <aside className="space-y-5">
-          <div className="rounded-3xl border border-[#dce3e7] bg-white p-5 shadow-sm sm:p-6">
+          <div className="rounded-[1.6rem] border border-[#e2eae5] bg-white p-5 shadow-[0_8px_30px_-24px_rgba(18,61,49,0.25)] sm:p-6">
             <div className="flex items-start gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e8f4ed] text-[#087b62]"><MessageCircle size={22} /></div>
               <div>
@@ -556,7 +556,7 @@ export default function AgentDashboard() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-[#102f46] p-6 text-white">
+          <div className="rounded-[1.6rem] bg-[#123d31] p-6 text-white">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10"><Upload size={21} /></div>
             <h2 className="mt-4 text-lg font-bold">Helpful reminder</h2>
             <p className="mt-2 text-sm leading-6 text-[#c5d3dc]">Upload genuine photos and provide accurate rent, location, flood-risk, and electricity information. Admins can reject misleading listings.</p>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Camera, LoaderCircle, Save, UserRound } from "lucide-react";
+import { ArrowLeft, Camera, LoaderCircle, Save, UserRound, Menu, X, Compass } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type MemberProfile = {
@@ -34,6 +34,7 @@ export default function EditProfilePage() {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -164,11 +165,26 @@ export default function EditProfilePage() {
 
   return (
     <main className="min-h-screen bg-[radial-gradient(ellipse_at_top,_#e4f2ec_0%,_#f7f8f5_42%,_#f4f6f7_100%)] text-[#102f46]">
-      <header className="sticky top-0 z-20 border-b border-white/70 bg-white/85 shadow-sm backdrop-blur-xl">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-7">
-          <div className="flex items-center gap-3"><img src="/spatdel.png" alt="SPATDEL" className="h-10 w-auto object-contain" /><span className="font-bold">Edit profile</span></div>
-          <button onClick={() => router.back()} className="inline-flex items-center gap-2 rounded-full border border-[#d5dde2] px-4 py-2 text-sm font-semibold hover:bg-[#f5f7f8]"><ArrowLeft size={16} /> Back</button>
+      <header className="sticky top-0 z-30 border-b border-[#102f46]/10 bg-[#fbfcfa]/95 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between px-4 py-3 sm:px-7">
+          <button onClick={() => router.push("/")} aria-label="SPATDEL home" className="flex shrink-0 items-center"><img src="/spatdel.png" alt="SPATDEL" className="h-12 w-auto object-contain sm:h-14" /></button>
+          <nav className="hidden items-center gap-8 lg:flex">
+            <button onClick={() => router.push("/")} className="text-sm font-semibold text-[#52636b] transition hover:text-[#087b62]">Find homes</button>
+            <button onClick={() => router.push("/community")} className="text-sm font-semibold text-[#52636b] transition hover:text-[#087b62]">Community</button>
+            <button onClick={() => router.push("/messages")} className="text-sm font-semibold text-[#52636b] transition hover:text-[#087b62]">Messages</button>
+          </nav>
+          <div className="hidden items-center gap-3 lg:flex">
+            <span className="rounded-full bg-[#edf5f0] px-4 py-2 text-xs font-extrabold tracking-wide text-[#087b62]">PROFILE SETTINGS</span>
+            <button onClick={() => router.back()} className="rounded-full bg-[#102f46] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#174763]"><ArrowLeft className="mr-1 inline" size={15} /> Back to profile</button>
+          </div>
+          <button onClick={() => setMobileNavOpen(v => !v)} aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileNavOpen} className="rounded-xl border border-[#dce5df] p-2.5 text-[#102f46] lg:hidden">{mobileNavOpen ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
+        {mobileNavOpen && <div className="border-t border-[#102f46]/10 bg-[#fbfcfa] px-4 py-4 lg:hidden"><div className="mx-auto grid max-w-[1280px] gap-1">
+          <button onClick={() => router.push("/")} className="rounded-xl px-4 py-3 text-left text-sm font-semibold hover:bg-white">Find homes</button>
+          <button onClick={() => router.push("/community")} className="rounded-xl px-4 py-3 text-left text-sm font-semibold hover:bg-white">Community</button>
+          <button onClick={() => router.push("/messages")} className="rounded-xl px-4 py-3 text-left text-sm font-semibold hover:bg-white">Messages</button>
+          <button onClick={() => router.back()} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#087b62] hover:bg-white">Back to profile</button>
+        </div></div>}
       </header>
 
       <section className="mx-auto max-w-5xl px-4 py-7 sm:px-7 sm:py-10">

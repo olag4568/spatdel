@@ -762,9 +762,9 @@ export default function AdminDashboard() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f7f2] text-[#102f46]">
+    <main className="min-h-screen bg-[#f4f7f6] text-[#142c28]">
       {/* HEADER */}
-      <header className="border-b border-[#102f46]/10 bg-white">
+      <header className="sticky top-0 z-40 border-b border-[#102f46]/10 bg-white/95 shadow-sm backdrop-blur-xl">
         <div className="spatdel-page-container flex h-[76px] items-center justify-between">
           <div className="flex items-center gap-4">
             <button
@@ -816,14 +816,24 @@ export default function AdminDashboard() {
         </div>
       </header>
 
+      <nav aria-label="Admin sections" className="sticky top-[76px] z-30 border-b border-[#102f46]/10 bg-white/90 backdrop-blur-lg">
+        <div className="spatdel-page-container flex gap-2 overflow-x-auto py-3 text-xs font-bold text-[#61736e]">
+          <a href="#overview" className="shrink-0 rounded-full bg-[#e7f3ed] px-4 py-2 text-[#087b62]">Overview</a>
+          <a href="#chairman-applications" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Communities & chairmen</a>
+          <a href="#community-moderation" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Reports</a>
+          <a href="#user-management" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Users</a>
+          <a href="#property-management" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Properties</a>
+        </div>
+      </nav>
+
       {/* CONTENT */}
-      <section className="spatdel-page-container py-8">
+      <section id="overview" className="spatdel-page-container py-8 sm:py-10">
         {/* TITLE */}
-        <div className="mb-8">
-          <div className="flex items-center gap-2 text-sm text-[#71808a]">
+        <div className="mb-8 rounded-[28px] bg-gradient-to-br from-[#102f46] via-[#123e3a] to-[#087b62] p-6 text-white shadow-lg shadow-[#102f46]/10 sm:p-8">
+          <div className="flex items-center gap-2 text-sm text-white/60">
             <button
               onClick={() => router.push("/")}
-              className="flex items-center gap-1 hover:text-[#087b62]"
+              className="flex items-center gap-1 hover:text-white"
             >
               <ArrowLeft size={15} />
               Home
@@ -831,35 +841,34 @@ export default function AdminDashboard() {
 
             <span>/</span>
 
-            <span>Admin Dashboard</span>
+            <span className="text-white">Admin Dashboard</span>
           </div>
 
           <div className="mt-5 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-sm font-bold uppercase tracking-wider text-[#f05a00]">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#9ce6c4]">
                 SPATDEL ADMIN
               </p>
 
-              <h1 className="mt-2 text-3xl font-black sm:text-4xl">
+              <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
                 Platform Control Center
               </h1>
 
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-[#71808a]">
-                Manage users, properties, verification,
-                reports, payments and the SPATDEL community.
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-white/70">
+                Oversee your marketplace, community operations, members and property listings from one place.
               </p>
             </div>
 
             <div className="flex items-center gap-3">
               <button
                 onClick={loadAdminData}
-                className="flex items-center gap-2 rounded-lg border border-[#102f46]/10 bg-white px-4 py-2 text-xs font-bold transition hover:border-[#087b62]/30"
+                className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/20"
               >
                 <RefreshCw size={15} />
                 Refresh
               </button>
 
-              <div className="flex items-center gap-2 rounded-full border border-[#087b62]/20 bg-[#e4f5ee] px-4 py-2 text-xs font-bold text-[#087b62]">
+              <div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white">
                 <ShieldCheck size={15} />
                 Admin Access
               </div>
@@ -889,7 +898,7 @@ export default function AdminDashboard() {
         )}
 
         {/* MAIN STATS */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             title="Total Users"
             value={users.length.toString()}
@@ -924,7 +933,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* ROLE STATS */}
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <RoleCard
             title="Tenants"
             value={tenantCount}
@@ -951,7 +960,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* CHAIRMAN APPLICATIONS AND COMMUNITY SETUP */}
-        <section id="chairman-applications" className="mt-8 overflow-hidden rounded-2xl border border-[#102f46]/10 bg-white shadow-sm">
+        <section id="chairman-applications" className="mt-8 scroll-mt-36 overflow-hidden rounded-3xl border border-[#dfe9e4] bg-white shadow-[0_10px_36px_rgba(16,47,70,0.05)]">
           <div className="border-b border-[#102f46]/10 p-5 sm:p-6">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e4f5ee] text-[#087b62]"><ShieldCheck size={20} /></div>
@@ -1058,7 +1067,7 @@ export default function AdminDashboard() {
         </section>
 
         {/* COMMUNITY MODERATION */}
-        <section id="community-moderation" className="mt-8 scroll-mt-6 overflow-hidden rounded-2xl border border-[#102f46]/10 bg-white shadow-sm">
+        <section id="community-moderation" className="mt-8 scroll-mt-36 overflow-hidden rounded-3xl border border-[#dfe9e4] bg-white shadow-[0_10px_36px_rgba(16,47,70,0.05)]">
           <div className="flex flex-col justify-between gap-3 border-b border-[#102f46]/10 p-5 sm:flex-row sm:items-center sm:p-6">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff0e8] text-[#c34b12]"><FileWarning size={20} /></div>
@@ -1587,7 +1596,7 @@ export default function AdminDashboard() {
         </section>
 
         {/* ADMIN MODULES */}
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           <AdminModule
             icon={<Users size={23} />}
             title="User Management"
@@ -1632,7 +1641,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* NEXT SYSTEMS */}
-        <div className="mt-8 overflow-hidden rounded-2xl bg-[#102f46] p-6 text-white sm:p-8">
+        <div className="mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-[#102f46] to-[#087b62] p-6 text-white shadow-lg sm:p-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#19e58f]">
@@ -1880,7 +1889,7 @@ function StatCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-[#102f46]/10 bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-[#dfe9e4] bg-white p-5 shadow-[0_8px_28px_rgba(16,47,70,0.045)] transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-wide text-[#71808a]">

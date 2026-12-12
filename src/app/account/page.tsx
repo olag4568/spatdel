@@ -776,7 +776,7 @@ export default function AccountPage() {
     <main className="min-h-screen bg-[#f5f8f6] text-[#102f46]">
       {/* NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-[#e5ebe8] bg-white/95 shadow-[0_4px_24px_rgba(16,47,70,0.04)] backdrop-blur-xl">
-        <div className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between px-5 sm:px-8">
+        <div className="spatdel-page-container flex h-[76px] items-center justify-between sm:px-8">
           <button onClick={goHome} className="flex shrink-0 items-center" aria-label="SPATDEL home">
             <img src="/spatdel.png" alt="SPATDEL" className="h-12 w-auto object-contain" />
           </button>
@@ -813,7 +813,7 @@ export default function AccountPage() {
       </header>
 
       {/* CONTENT */}
-      <section className="mx-auto max-w-[1400px] px-5 py-8 sm:px-8 lg:py-11">
+      <section className="spatdel-page-container py-8 sm:px-8 lg:py-11">
         {/* DASHBOARD HEADER */}
         <div className="relative mb-7 overflow-hidden rounded-[30px] bg-gradient-to-br from-[#102f46] via-[#124b4b] to-[#087b62] px-6 py-8 text-white shadow-[0_18px_55px_rgba(16,47,70,0.13)] sm:px-9 sm:py-10">
           <div className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full border border-white/10" />

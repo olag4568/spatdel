@@ -63,7 +63,7 @@ export default function CommunityAnnouncementsPage() {
     if (announcementError) setError("Announcements could not be loaded. Please refresh and try again.");
     else setAnnouncements((announcementRows || []) as Announcement[]);
     setLoading(false);
-  }, [supabase, selectedCommunity]);
+  }, [supabase]);
 
   useEffect(() => {
     let active = true;

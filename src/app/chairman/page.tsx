@@ -44,7 +44,7 @@ const modules = [
     title: "Announcements",
     description: "Share verified notices and important community updates.",
     icon: Bell,
-    href: "#announcements",
+    href: "/community/announcements",
   },
   {
     title: "Complaints & reports",

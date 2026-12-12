@@ -163,25 +163,25 @@ export default function EditProfilePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f7f2] text-[#102f46]">
-      <header className="border-b border-[#102f46]/10 bg-white">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4 sm:px-7">
+    <main className="min-h-screen bg-[radial-gradient(ellipse_at_top,_#e4f2ec_0%,_#f7f8f5_42%,_#f4f6f7_100%)] text-[#102f46]">
+      <header className="sticky top-0 z-20 border-b border-white/70 bg-white/85 shadow-sm backdrop-blur-xl">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-7">
           <div className="flex items-center gap-3"><img src="/spatdel.png" alt="SPATDEL" className="h-10 w-auto object-contain" /><span className="font-bold">Edit profile</span></div>
           <button onClick={() => router.back()} className="inline-flex items-center gap-2 rounded-full border border-[#d5dde2] px-4 py-2 text-sm font-semibold hover:bg-[#f5f7f8]"><ArrowLeft size={16} /> Back</button>
         </div>
       </header>
 
-      <section className="mx-auto max-w-3xl px-4 py-8 sm:px-7 sm:py-12">
-        <div className="rounded-3xl border border-[#dce3e7] bg-white p-5 shadow-sm sm:p-8">
+      <section className="mx-auto max-w-5xl px-4 py-7 sm:px-7 sm:py-10">
+        <div className="overflow-hidden rounded-[2rem] border border-white bg-white shadow-[0_24px_80px_-35px_rgba(16,47,70,0.28)]">\n          <div className="bg-[linear-gradient(115deg,#073f36_0%,#087b62_58%,#8abca4_100%)] px-6 py-8 text-white sm:px-9 sm:py-10"><span className="text-xs font-extrabold tracking-[0.2em] text-white/70">YOUR SPATDEL IDENTITY</span><h1 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">Make your profile yours</h1><p className="mt-2 max-w-xl text-sm leading-6 text-white/80">A clear introduction helps the SPATDEL community recognise and connect with you.</p></div>\n          <div className="p-5 sm:p-9">
           <h1 className="text-2xl font-black">Make your profile yours</h1>
           <p className="mt-2 text-sm leading-6 text-[#687987]">Choose a username people can search, add a photo, and introduce yourself.</p>
 
           {error && <div role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
           {notice && <div role="status" className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</div>}
 
-          <form onSubmit={handleSave} className="mt-7 space-y-6">
-            <div className="flex flex-col items-center gap-3 rounded-2xl bg-[#f8f7f2] p-6">
-              {shownPhoto ? <img src={shownPhoto} alt="Profile preview" className="h-28 w-28 rounded-full border-4 border-white object-cover shadow-sm" /> : <div className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-white bg-[#e8f0f4] text-[#102f46] shadow-sm"><UserRound size={52} /></div>}
+          <form onSubmit={handleSave} className="mt-7 grid gap-6 md:grid-cols-2">
+            <div className="flex flex-col items-center gap-3 rounded-3xl border border-[#e5eee8] bg-[#f5f9f6] p-6 md:col-span-2 md:flex-row md:justify-between md:px-8">
+              {shownPhoto ? <img src={shownPhoto} alt="Profile preview" className="h-28 w-28 rounded-full border-4 border-white object-cover shadow-lg" /> : <div className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-white bg-[#e8f0f4] text-[#102f46] shadow-sm"><UserRound size={52} /></div>}
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#d5dde2] bg-white px-4 py-2.5 text-sm font-bold hover:bg-[#f5f7f8]">
                 <Camera size={17} /> Choose photo
                 <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handlePhotoChange} className="sr-only" />
@@ -191,11 +191,11 @@ export default function EditProfilePage() {
 
             <div>
               <label htmlFor="fullName" className="mb-2 block text-sm font-bold">Display name</label>
-              <input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} maxLength={80} required className="w-full rounded-xl border border-[#d5dde2] px-4 py-3 text-sm outline-none focus:border-[#087b62]" placeholder="Your name" />
+              <input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} maxLength={80} required className="w-full rounded-2xl border border-[#dce5df] bg-white px-4 py-3.5 text-sm outline-none transition placeholder:text-[#a0aaa5] focus:border-[#087b62] focus:ring-4 focus:ring-[#087b62]/10" placeholder="Your name" />
             </div>
             <div>
               <label htmlFor="username" className="mb-2 block text-sm font-bold">Username</label>
-              <div className="flex items-center rounded-xl border border-[#d5dde2] px-4 focus-within:border-[#087b62]"><span className="text-sm text-[#687987]">@</span><input id="username" value={username} onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))} maxLength={24} minLength={3} required className="w-full border-0 px-2 py-3 text-sm outline-none" placeholder="yourname" /></div>
+              <div className="flex items-center rounded-2xl border border-[#dce5df] px-4 transition focus-within:border-[#087b62] focus-within:ring-4 focus-within:ring-[#087b62]/10"><span className="text-sm text-[#687987]">@</span><input id="username" value={username} onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))} maxLength={24} minLength={3} required className="w-full border-0 px-2 py-3 text-sm outline-none" placeholder="yourname" /></div>
               <p className="mt-1.5 text-xs text-[#687987]">3–24 characters. Letters, numbers, underscores, and hyphens. Must be unique.</p>
             </div>
             <div>
@@ -210,9 +210,9 @@ export default function EditProfilePage() {
             </div>
             <div>
               <div className="mb-2 flex items-center justify-between"><label htmlFor="bio" className="text-sm font-bold">Bio</label><span className="text-xs text-[#687987]">{bio.length}/280</span></div>
-              <textarea id="bio" value={bio} onChange={(e) => setBio(e.target.value)} maxLength={280} rows={4} className="w-full resize-y rounded-xl border border-[#d5dde2] px-4 py-3 text-sm leading-6 outline-none focus:border-[#087b62]" placeholder="Tell the SPATDEL community a little about yourself..." />
+              <textarea id="bio" value={bio} onChange={(e) => setBio(e.target.value)} maxLength={280} rows={4} className="w-full resize-y rounded-2xl border border-[#dce5df] bg-white px-4 py-3.5 text-sm leading-6 outline-none transition placeholder:text-[#a0aaa5] focus:border-[#087b62] focus:ring-4 focus:ring-[#087b62]/10" placeholder="Tell the SPATDEL community a little about yourself..." />
             </div>
-            <button type="submit" disabled={saving} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#087b62] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#066b55] disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="submit" disabled={saving} className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#087b62] px-5 py-4 text-sm font-extrabold text-white shadow-lg shadow-[#087b62]/20 transition hover:-translate-y-0.5 hover:bg-[#066b55] disabled:cursor-not-allowed disabled:opacity-60 md:col-span-2">
               {saving ? <LoaderCircle className="animate-spin" size={18} /> : <Save size={18} />}
               {uploading ? "Uploading photo..." : saving ? "Saving profile..." : "Save profile"}
             </button>

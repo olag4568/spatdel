@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft, Building2, CheckCircle2, Clock3, FileText, Home,
-  LoaderCircle, MapPin, Plus, RefreshCw, ShieldAlert,
+  LoaderCircle, MapPin, Plus, RefreshCw, ShieldAlert, Pencil,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -178,7 +178,10 @@ export default function MyPropertiesPage() {
                       {listing.location && <p className="mt-2 flex items-center gap-1.5 text-sm text-[#718078]"><MapPin size={14} /> {listing.location}</p>}
                       <p className="mt-3 text-xs text-[#8a9991]">Submitted {new Date(listing.created_at).toLocaleDateString("en-NG", { day: "numeric", month: "long", year: "numeric" })}</p>
                     </div>
-                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#718078]"><FileText size={15} /> Submission record</span>
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#718078]"><FileText size={15} /> Submission record</span>
+                      {(status === "rejected" || status === "changes_requested") && <button onClick={() => router.push(`/my-properties/${listing.id}/edit`)} className="inline-flex items-center gap-2 rounded-full bg-[#e8f4ed] px-3.5 py-2 text-xs font-bold text-[#087b62] transition hover:bg-[#d9eee1]"><Pencil size={14} /> Edit & resubmit</button>}
+                    </div>
                   </div>
                   {listing.review_note && <div className={"mt-5 rounded-xl border p-4 " + (status === "rejected" || status === "changes_requested" ? "border-amber-200 bg-amber-50 text-amber-950" : "border-[#e2eae5] bg-[#f7faf7] text-[#52675d]")}>
                     <p className="text-xs font-bold uppercase tracking-wide">Feedback from SPATDEL</p>

@@ -144,7 +144,9 @@ function PublicProfileContent() {
 
         {profile && (
           <>
-            <div className="relative isolate overflow-hidden rounded-[2rem] border border-white bg-white shadow-[0_24px_80px_-35px_rgba(16,47,70,0.28)]">\n              <div className="h-28 bg-[linear-gradient(115deg,#073f36_0%,#087b62_52%,#8abca4_100%)] sm:h-36"><div className="absolute right-8 top-7 h-32 w-32 rounded-full border border-white/15 bg-white/5 blur-[1px] sm:right-20 sm:top-8 sm:h-44 sm:w-44"></div></div>\n              <div className="p-6 sm:p-9">
+            <div className="relative isolate overflow-hidden rounded-[2rem] border border-white bg-white shadow-[0_24px_80px_-35px_rgba(16,47,70,0.28)]">
+              <div className="h-28 bg-[linear-gradient(115deg,#073f36_0%,#087b62_52%,#8abca4_100%)] sm:h-36"><div className="absolute right-8 top-7 h-32 w-32 rounded-full border border-white/15 bg-white/5 blur-[1px] sm:right-20 sm:top-8 sm:h-44 sm:w-44"></div></div>
+              <div className="p-6 sm:p-9">
               <div className="-mt-16 flex flex-col gap-5 sm:-mt-20 sm:flex-row sm:items-end">
                 <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-full border-[5px] border-white bg-[#e8f0f4] text-[#102f46] shadow-xl sm:h-36 sm:w-36">
                   {profile.avatar_url ? <img src={profile.avatar_url} alt={profile.full_name || "Member"} className="h-full w-full object-cover" /> : <CircleUserRound size={54} strokeWidth={1.5} />}
@@ -170,9 +172,10 @@ function PublicProfileContent() {
                   )}
                 </div>
               </div>
+              </div>
             </div>
 
-            <section className="mt-6 grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
+            <section className="mt-6 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
               <div className="rounded-[1.75rem] border border-white bg-white/95 p-6 shadow-[0_18px_55px_-35px_rgba(16,47,70,0.25)] sm:p-8">
                 <div className="mb-3 flex items-center gap-2">
                   <CircleUserRound size={20} className="text-[#087b62]" />

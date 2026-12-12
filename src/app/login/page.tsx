@@ -88,7 +88,7 @@ export default function LoginPage() {
     <main className="min-h-screen bg-[#f8f7f2] text-[#102f46]">
       {/* TOP BAR */}
       <header className="border-b border-[#102f46]/10 bg-[#f8f7f2]">
-        <div className="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between px-5 sm:px-8">
+        <div className="spatdel-page-container flex h-[76px] items-center justify-between sm:px-8">
           <button
             onClick={() => router.push("/")}
             className="flex items-center"

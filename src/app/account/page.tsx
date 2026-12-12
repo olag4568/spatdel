@@ -818,6 +818,7 @@ export default function AccountPage() {
           <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
             <button onClick={goHome} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Find homes</button>
             <button onClick={() => router.push("/community")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Community</button>
+            <button onClick={() => router.push("/communities")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Find community</button>
             <button onClick={() => router.push("/messages")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Messages</button>
             <button onClick={() => router.push("/notifications")} className="relative inline-flex items-center gap-1.5 text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]"><Bell size={15} /> Notifications{unreadNotificationCount > 0 && <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-[#d94b4b] px-1.5 py-0.5 text-[10px] font-extrabold leading-none text-white">{unreadNotificationCount > 99 ? "99+" : unreadNotificationCount}</span>}</button>
             <button onClick={() => router.push("/profile/edit")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Profile</button>

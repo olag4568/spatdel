@@ -9,6 +9,9 @@ import {
   LoaderCircle,
   MapPin,
   MessageCircle,
+  Menu,
+  X,
+  Compass,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -34,6 +37,7 @@ function PublicProfileContent() {
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   function goBack() {
     if (typeof window !== "undefined" && window.history.length > 1) {
@@ -123,16 +127,37 @@ function PublicProfileContent() {
 
   return (
     <main className="min-h-screen bg-[radial-gradient(ellipse_at_top,_#e4f2ec_0%,_#f7f8f5_42%,_#f4f6f7_100%)] text-[#102f46]">
-      <header className="sticky top-0 z-20 border-b border-white/70 bg-white/85 shadow-sm backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-7">
-          <button onClick={() => router.push("/")} className="flex items-center gap-3">
-            <img src="/spatdel.png" alt="SPATDEL" className="h-10 w-auto object-contain" />
-            <span className="hidden rounded-full bg-[#e9f4ef] px-3 py-1 text-xs font-extrabold tracking-wide text-[#087b62] sm:inline">COMMUNITY PROFILE</span>
+      <header className="sticky top-0 z-30 border-b border-[#102f46]/10 bg-[#fbfcfa]/95 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between px-4 py-3 sm:px-7">
+          <button onClick={() => router.push("/")} aria-label="SPATDEL home" className="flex shrink-0 items-center">
+            <img src="/spatdel.png" alt="SPATDEL" className="h-12 w-auto object-contain sm:h-14" />
           </button>
-          <button onClick={goBack} className="inline-flex items-center gap-2 rounded-full border border-[#d5dde2] px-4 py-2 text-sm font-semibold hover:bg-[#f5f7f8]">
-            <ArrowLeft size={16} /> Back
+          <nav className="hidden items-center gap-8 lg:flex">
+            <button onClick={() => router.push("/")} className="text-sm font-semibold text-[#52636b] transition hover:text-[#087b62]">Find homes</button>
+            <button onClick={() => router.push("/community")} className="text-sm font-semibold text-[#52636b] transition hover:text-[#087b62]">Community</button>
+            <button onClick={() => router.push("/messages")} className="text-sm font-semibold text-[#52636b] transition hover:text-[#087b62]">Messages</button>
+          </nav>
+          <div className="hidden items-center gap-3 lg:flex">
+            {currentUserId === profile?.id ? (
+              <button onClick={() => router.push("/profile/edit")} className="rounded-full border border-[#d9e6de] bg-[#edf5f0] px-4 py-2.5 text-sm font-bold text-[#087b62] transition hover:bg-[#e2efe7]">My profile</button>
+            ) : (
+              <button onClick={goBack} className="rounded-full px-4 py-2.5 text-sm font-bold text-[#52636b] transition hover:bg-[#eef3ef]">Back</button>
+            )}
+            <button onClick={() => router.push("/")} className="rounded-full bg-[#102f46] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#174763]">Explore homes <Compass className="ml-1 inline" size={15} /></button>
+          </div>
+          <button onClick={() => setMobileNavOpen(v => !v)} aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileNavOpen} className="rounded-xl border border-[#dce5df] p-2.5 text-[#102f46] lg:hidden">
+            {mobileNavOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
+        {mobileNavOpen && <div className="border-t border-[#102f46]/10 bg-[#fbfcfa] px-4 py-4 lg:hidden">
+          <div className="mx-auto grid max-w-[1280px] gap-1">
+            <button onClick={() => router.push("/")} className="rounded-xl px-4 py-3 text-left text-sm font-semibold hover:bg-white">Find homes</button>
+            <button onClick={() => router.push("/community")} className="rounded-xl px-4 py-3 text-left text-sm font-semibold hover:bg-white">Community</button>
+            <button onClick={() => router.push("/messages")} className="rounded-xl px-4 py-3 text-left text-sm font-semibold hover:bg-white">Messages</button>
+            {currentUserId === profile?.id && <button onClick={() => router.push("/profile/edit")} className="rounded-xl px-4 py-3 text-left text-sm font-bold text-[#087b62] hover:bg-white">Edit profile</button>}
+            <button onClick={goBack} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#52636b] hover:bg-white">Go back</button>
+          </div>
+        </div>}
       </header>
 
       <section className="mx-auto max-w-6xl px-4 py-7 sm:px-7 sm:py-10">
@@ -144,11 +169,11 @@ function PublicProfileContent() {
 
         {profile && (
           <>
-            <div className="relative isolate overflow-hidden rounded-[2rem] border border-white bg-white shadow-[0_24px_80px_-35px_rgba(16,47,70,0.28)]">
-              <div className="h-28 bg-[linear-gradient(115deg,#073f36_0%,#087b62_52%,#8abca4_100%)] sm:h-36"><div className="absolute right-8 top-7 h-32 w-32 rounded-full border border-white/15 bg-white/5 blur-[1px] sm:right-20 sm:top-8 sm:h-44 sm:w-44"></div></div>
+            <div className="relative isolate overflow-hidden rounded-[1.75rem] border border-[#e4ebe6] bg-white shadow-[0_22px_65px_-38px_rgba(16,47,70,0.32)]">
+              <div className="relative h-32 overflow-hidden bg-[linear-gradient(112deg,#0c292d_0%,#075b4b_48%,#a7c7ad_100%)] sm:h-44"><div className="absolute -right-8 -top-20 h-64 w-64 rounded-full border border-white/15 bg-white/5 sm:right-16 sm:-top-32 sm:h-96 sm:w-96"></div><div className="absolute bottom-0 left-1/3 h-20 w-1/2 rounded-full bg-white/5 blur-2xl"></div></div>
               <div className="p-6 sm:p-9">
-              <div className="-mt-16 flex flex-col gap-5 sm:-mt-20 sm:flex-row sm:items-end">
-                <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-full border-[5px] border-white bg-[#e8f0f4] text-[#102f46] shadow-xl sm:h-36 sm:w-36">
+              <div className="-mt-[4.5rem] flex flex-col gap-5 sm:-mt-24 sm:flex-row sm:items-end">
+                <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-[2rem] border-[5px] border-white bg-[#e8f0f4] text-[#102f46] shadow-xl sm:h-36 sm:w-36">
                   {profile.avatar_url ? <img src={profile.avatar_url} alt={profile.full_name || "Member"} className="h-full w-full object-cover" /> : <CircleUserRound size={54} strokeWidth={1.5} />}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -158,7 +183,7 @@ function PublicProfileContent() {
                     </h1>
                   </div>
                   {profile.username && <p className="mt-1 text-sm font-semibold text-[#687987]">@{profile.username}</p>}
-                  <p className="mt-3 max-w-2xl whitespace-pre-wrap text-sm leading-7 text-[#687987] sm:text-base">
+                  <p className="mt-3 max-w-2xl whitespace-pre-wrap text-sm leading-7 text-[#60716f] sm:text-[15px]">
                     {profile.bio?.trim() || "This member hasn't added a bio yet."}
                   </p>
                 </div>
@@ -175,7 +200,7 @@ function PublicProfileContent() {
               </div>
             </div>
 
-            <section className="mt-6 grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+            <section className="mt-7 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="rounded-[1.75rem] border border-white bg-white/95 p-6 shadow-[0_18px_55px_-35px_rgba(16,47,70,0.25)] sm:p-8">
                 <div className="mb-3 flex items-center gap-2">
                   <CircleUserRound size={20} className="text-[#087b62]" />

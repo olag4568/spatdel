@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, CheckCircle2, ImagePlus, LoaderCircle, MapPin, Save, Trash2, UploadCloud } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ImagePlus, LoaderCircle, MapPin, Save, Trash2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type PropertyRecord = {
@@ -43,6 +43,8 @@ export default function EditMyPropertyPage() {
   const [existingImages, setExistingImages] = useState<string[]>([]);
   const [newPhotos, setNewPhotos] = useState<File[]>([]);
 
+  // Load the selected listing once when the edit route opens.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     let active = true;
     async function load() {

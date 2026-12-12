@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, CheckCircle2, ImagePlus, LoaderCircle, MapPin, Save, Trash2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -18,6 +18,14 @@ const MAX_PHOTOS = 5;
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 export default function EditMyPropertyPage() {
+  return (
+    <Suspense fallback={<main className="flex min-h-screen items-center justify-center bg-[#f3f7f4]"><LoaderCircle className="animate-spin text-[#087b62]" size={30} /></main>}>
+      <EditMyPropertyContent />
+    </Suspense>
+  );
+}
+
+function EditMyPropertyContent() {
   const params = useParams<{ id: string }>();
   const propertyId = params.id;
   const router = useRouter();

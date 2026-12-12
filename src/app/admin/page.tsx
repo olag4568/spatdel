@@ -37,11 +37,17 @@ type Profile = {
 type ChairmanApplication = {
   id: string;
   user_id: string;
+  community_id: string | null;
   community_name: string;
   country: string;
   state: string;
   local_government: string;
+  phone: string | null;
   reason: string | null;
+  leadership_experience: string | null;
+  improvement_plan: string | null;
+  declaration_accepted: boolean;
+  review_note: string | null;
   status: "pending" | "approved" | "rejected";
   created_at: string;
   applicant_name?: string;
@@ -321,7 +327,7 @@ export default function AdminDashboard() {
     const [applicationsResult, communitiesResult, assignmentsResult, membershipsResult] = await Promise.all([
       supabase
         .from("chairman_applications")
-        .select("id, user_id, community_name, country, state, local_government, reason, status, created_at")
+        .select("id, user_id, community_id, community_name, country, state, local_government, phone, reason, leadership_experience, improvement_plan, declaration_accepted, review_note, status, created_at")
         .order("created_at", { ascending: false }),
       supabase
         .from("communities")
@@ -353,6 +359,10 @@ export default function AdminDashboard() {
         applicant_name: applicantById.get(application.user_id)?.full_name || "SPATDEL member",
         applicant_email: applicantById.get(application.user_id)?.email || "",
       })));
+      setSelectedCommunityByApplication((current) => ({
+        ...Object.fromEntries(applicationRows.map((application) => [application.id, application.community_id || ""])),
+        ...current,
+      }));
     }
 
     if (communitiesResult.error) {
@@ -650,7 +660,7 @@ export default function AdminDashboard() {
   }
 
   async function reviewChairmanApplication(application: ChairmanApplication, decision: "approved" | "rejected") {
-    const communityId = selectedCommunityByApplication[application.id];
+    const communityId = selectedCommunityByApplication[application.id] || application.community_id || "";
     if (decision === "approved" && !communityId) {
       setError("Choose a community before approving and assigning this chairman.");
       return;
@@ -658,7 +668,7 @@ export default function AdminDashboard() {
     if (decision === "approved") {
       const selectedCommunity = communities.find((community) => community.id === communityId);
       if (!selectedCommunity || !communityMatchesApplication(selectedCommunity, application)) {
-        setError("Choose an active community in the applicant's same country, region/state, and district/county/LGA.");
+        setError("Choose the active community in the applicant's submitted location.");
         return;
       }
     }
@@ -667,68 +677,26 @@ export default function AdminDashboard() {
     setSuccess("");
     setReviewingApplicationId(application.id);
 
-    const { data: { user } } = await supabase.auth.getUser();
-    const { error: applicationError } = await supabase
-      .from("chairman_applications")
-      .update({
-        status: decision,
-        reviewed_by: user?.id ?? null,
-        reviewed_at: new Date().toISOString(),
-      })
-      .eq("id", application.id);
+    const { error: reviewError } = await supabase.rpc(
+      "spatdel_admin_review_chairman_application",
+      {
+        target_application_id: application.id,
+        target_community_id: communityId || null,
+        decision,
+        admin_note: null,
+      }
+    );
 
-    if (applicationError) {
-      setError(`Could not update application: ${applicationError.message}`);
+    if (reviewError) {
+      setError(`Could not ${decision === "approved" ? "approve" : "reject"} application: ${reviewError.message}`);
       setReviewingApplicationId(null);
       return;
     }
 
-    if (decision === "approved") {
-      const { error: roleError } = await supabase.rpc(
-        "spatdel_admin_update_user_role",
-        { target_user_id: application.user_id, new_role: "chairman" }
-      );
-      if (roleError) {
-        setError(`Application was approved, but the chairman role could not be granted: ${roleError.message}`);
-        setReviewingApplicationId(null);
-        await loadAdminData();
-        return;
-      }
-
-      const { error: assignmentError } = await supabase
-        .from("community_chairmen")
-        .upsert({
-          community_id: communityId,
-          chairman_id: application.user_id,
-          assigned_by: user?.id ?? null,
-        }, { onConflict: "community_id,chairman_id" });
-
-      if (assignmentError) {
-        setError(`Chairman role granted, but community assignment failed: ${assignmentError.message}`);
-        setReviewingApplicationId(null);
-        await loadAdminData();
-        return;
-      }
-
-      const approvedApplicant = users.find((item) => item.id === application.user_id);
-      setChairmanAssignments((current) => current.some((item) => item.community_id === communityId && item.chairman_id === application.user_id) ? current : [...current, {
-        id: `${communityId}-${application.user_id}`,
-        community_id: communityId,
-        chairman_id: application.user_id,
-        chairman_name: approvedApplicant?.full_name || application.applicant_name || "SPATDEL chairman",
-        chairman_email: approvedApplicant?.email || application.applicant_email || null,
-      }]);
-      setSuccess("Chairman application approved and community assigned.");
-    } else {
-      setSuccess("Chairman application rejected.");
-    }
-
-    setChairmanApplications((current) =>
-      current.map((item) => item.id === application.id ? { ...item, status: decision } : item)
-    );
-    if (decision === "approved") {
-      setUsers((current) => current.map((item) => item.id === application.user_id ? { ...item, role: "chairman" } : item));
-    }
+    await loadAdminData();
+    setSuccess(decision === "approved"
+      ? "Chairman application approved and the applicant assigned to the community."
+      : "Chairman application rejected.");
     setReviewingApplicationId(null);
   }
 
@@ -1284,23 +1252,27 @@ export default function AdminDashboard() {
                   {application.applicant_email && <p className="text-xs text-[#71808a]">{application.applicant_email}</p>}
                   <p className="mt-2 text-sm">Requested community: <strong>{application.community_name}</strong></p>
                   <p className="text-sm text-[#71808a]">{application.local_government}, {application.state}, {application.country}</p>
-                  {application.reason && <p className="mt-2 rounded-lg bg-[#f8f7f2] p-3 text-sm leading-5">{application.reason}</p>}
+                  {application.phone && <p className="mt-1 text-xs text-[#71808a]">Phone: {application.phone}</p>}
+                  {application.reason && <div className="mt-3 rounded-lg bg-[#f8f7f2] p-3"><p className="text-[10px] font-bold uppercase tracking-wide text-[#087b62]">Why they want to serve</p><p className="mt-1 text-sm leading-5">{application.reason}</p></div>}
+                  {application.leadership_experience && <div className="mt-2 rounded-lg border border-[#102f46]/10 p-3"><p className="text-[10px] font-bold uppercase tracking-wide text-[#087b62]">Leadership experience</p><p className="mt-1 text-sm leading-5">{application.leadership_experience}</p></div>}
+                  {application.improvement_plan && <div className="mt-2 rounded-lg border border-[#102f46]/10 p-3"><p className="text-[10px] font-bold uppercase tracking-wide text-[#087b62]">Community improvement plan</p><p className="mt-1 text-sm leading-5">{application.improvement_plan}</p></div>}
+                  {application.review_note && <p className="mt-2 rounded-lg bg-amber-50 p-3 text-xs text-amber-900">Admin note: {application.review_note}</p>}
                   {application.status === "pending" && (
                     <div className="mt-4 space-y-3">
                       <label className="block text-xs font-bold text-[#71808a]">
                         Assign community
                         <select value={selectedCommunityByApplication[application.id] || ""} onChange={(event) => setSelectedCommunityByApplication((current) => ({ ...current, [application.id]: event.target.value }))} className="mt-1.5 w-full rounded-lg border border-[#102f46]/15 bg-white px-3 py-2.5 text-sm font-medium text-[#102f46] outline-none focus:border-[#087b62]">
                           <option value="">Select a community</option>
-                          {communities.filter((community) => communityMatchesApplication(community, application)).map((community) => (
+                          {communities.filter((community) => application.community_id ? community.id === application.community_id && community.status === "active" : communityMatchesApplication(community, application)).map((community) => (
                             <option key={community.id} value={community.id}>{community.name} · {community.local_government || ""}{community.state ? `, ${community.state}` : ""}{community.country ? `, ${community.country}` : ""}</option>
                           ))}
                         </select>
                       </label>
-                      {communities.filter((community) => communityMatchesApplication(community, application)).length === 0 && (
+                      {communities.filter((community) => application.community_id ? community.id === application.community_id && community.status === "active" : communityMatchesApplication(community, application)).length === 0 && (
                         <div className="rounded-lg bg-amber-50 p-3"><p className="text-xs leading-5 text-amber-800">No active community matches this chairman's submitted location. Copy their location into the community form below.</p><button type="button" onClick={() => useChairmanApplicationLocation(application)} className="mt-2 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100">Use this chairman's location</button></div>
                       )}
                       <div className="flex flex-wrap gap-2">
-                        <button type="button" onClick={() => void reviewChairmanApplication(application, "approved")} disabled={reviewingApplicationId === application.id || communities.filter((community) => communityMatchesApplication(community, application)).length === 0} className="rounded-lg bg-[#087b62] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#06644f] disabled:opacity-50">
+                        <button type="button" onClick={() => void reviewChairmanApplication(application, "approved")} disabled={reviewingApplicationId === application.id || communities.filter((community) => application.community_id ? community.id === application.community_id && community.status === "active" : communityMatchesApplication(community, application)).length === 0} className="rounded-lg bg-[#087b62] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#06644f] disabled:opacity-50">
                           {reviewingApplicationId === application.id ? "Saving..." : "Approve & assign"}
                         </button>
                         <button type="button" onClick={() => void reviewChairmanApplication(application, "rejected")} disabled={reviewingApplicationId === application.id} className="rounded-lg border border-red-200 px-4 py-2.5 text-xs font-bold text-red-700 transition hover:bg-red-50 disabled:opacity-50">

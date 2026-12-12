@@ -127,7 +127,7 @@ function PublicProfileContent() {
   return (
     <main className="min-h-screen bg-[radial-gradient(ellipse_at_top,_#e4f2ec_0%,_#f7f8f5_42%,_#f4f6f7_100%)] text-[#102f46]">
       <header className="sticky top-0 z-30 border-b border-[#102f46]/10 bg-[#fbfcfa]/95 backdrop-blur-xl">
-        <div className="spatdel-page-container flex items-center justify-between py-3 sm:px-7">
+        <div className="spatdel-page-container flex items-center justify-between py-3">
           <button onClick={() => router.push("/")} aria-label="SPATDEL home" className="flex shrink-0 items-center">
             <img src="/spatdel.png" alt="SPATDEL" className="h-12 w-auto object-contain sm:h-14" />
           </button>
@@ -159,7 +159,7 @@ function PublicProfileContent() {
         </div>}
       </header>
 
-      <section className="spatdel-page-container spatdel-page-container--wide py-7 sm:px-7 sm:py-10">
+      <section className="spatdel-page-container spatdel-page-container--wide py-7 sm:py-10">
         {error && (
           <div role="alert" className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
             {error}

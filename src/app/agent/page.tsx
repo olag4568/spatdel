@@ -416,12 +416,13 @@ export default function AgentDashboard() {
 
       <section className="mx-auto grid max-w-7xl items-start gap-7 px-4 py-8 sm:px-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)] lg:px-10 lg:py-10">
         <div>
-          <div className="mb-6">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#087b62]">SPATDEL listings</p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Submit a property</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[#687987]">
-              Add the property details and real photos. Your listing stays hidden until an admin reviews and approves it.
-            </p>
+          <div className="relative isolate mb-7 overflow-hidden rounded-[1.8rem] bg-[#123d31] px-6 py-8 text-white shadow-[0_18px_55px_-30px_rgba(18,61,49,0.65)] sm:px-8 sm:py-9">
+            <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full border border-white/10" />
+            <div className="pointer-events-none absolute bottom-[-7rem] right-[20%] h-56 w-56 rounded-full bg-[#35a77e]/20 blur-3xl" />
+            <p className="relative text-[11px] font-bold uppercase tracking-[0.18em] text-[#bce5d1]">SPATDEL property listings</p>
+            <h1 className="relative mt-3 max-w-2xl text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Put your property in the right spotlight.</h1>
+            <p className="relative mt-3 max-w-2xl text-sm leading-7 text-[#d1e2da]">Share the details, show people what makes it special, and connect with interested members. Your listing goes live after our review.</p>
+            <div className="relative mt-5 flex flex-wrap gap-2 text-xs font-medium text-[#e0eee8]"><span className="rounded-full bg-white/10 px-3 py-2">✓ Free to submit</span><span className="rounded-full bg-white/10 px-3 py-2">Up to 5 photos</span><span className="rounded-full bg-white/10 px-3 py-2">Reviewed before publishing</span></div>
           </div>
 
           {error && <div role="alert" className="mb-5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">{error}</div>}

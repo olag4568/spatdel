@@ -286,13 +286,13 @@ export default function CommunityPage() {
   return (
     <main className="min-h-screen bg-[#f8f7f2] text-[#102f46]">
       <header className="sticky top-0 z-20 border-b border-[#102f46]/10 bg-[#f8f7f2]/95 backdrop-blur">
-        <div className="spatdel-page-container spatdel-page-container--narrow flex items-center justify-between py-3 sm:px-6">
+        <div className="spatdel-page-container spatdel-page-container--narrow flex items-center justify-between py-3">
           <button onClick={() => router.push("/")} className="flex items-center gap-2 text-sm font-bold hover:text-[#087b62]"><ArrowLeft size={18} /> Back to SPATDEL</button>
           <img src="/spatdel.png" alt="SPATDEL" className="h-10 w-auto object-contain" />
         </div>
       </header>
 
-      <div className="spatdel-page-container spatdel-page-container--narrow py-8 sm:px-6 sm:py-12">
+      <div className="spatdel-page-container spatdel-page-container--narrow py-8 sm:py-12">
         <div className="rounded-2xl bg-[#102f46] p-6 text-white sm:p-9">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-[#19e58f]"><Users size={14} /> COMMUNITY PULSE</span>
           <h1 className="mt-4 text-3xl font-black sm:text-4xl">Your neighbourhood. Your voice.</h1>

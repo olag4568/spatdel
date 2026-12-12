@@ -145,6 +145,7 @@ export default function AdminDashboard() {
   const [newCommunityLga, setNewCommunityLga] = useState("");
   const [creatingCommunity, setCreatingCommunity] = useState(false);
   const [deletingCommunityId, setDeletingCommunityId] = useState<string | null>(null);
+  const [updatingCommunityId, setUpdatingCommunityId] = useState<string | null>(null);
   const [loadingReports, setLoadingReports] = useState(false);
   const [resolvingReportId, setResolvingReportId] = useState<string | null>(null);
 
@@ -527,6 +528,24 @@ export default function AdminDashboard() {
     setCreatingCommunity(false);
   }
 
+  async function toggleCommunityStatus(community: CommunityOption) {
+    const nextStatus = community.status === "active" ? "inactive" : "active";
+    const actionLabel = nextStatus === "active" ? "Reactivate" : "Deactivate";
+    const confirmed = window.confirm(actionLabel + ' "' + community.name + '"? ' + (nextStatus === "inactive" ? "Members will no longer see it as an active community. Existing records will be retained." : "It will become available to members again."));
+    if (!confirmed) return;
+    setError("");
+    setSuccess("");
+    setUpdatingCommunityId(community.id);
+    const { error: updateError } = await supabase.from("communities").update({ status: nextStatus }).eq("id", community.id);
+    if (updateError) {
+      setError("Could not " + (nextStatus === "active" ? "reactivate" : "deactivate") + " community: " + updateError.message);
+      setUpdatingCommunityId(null);
+      return;
+    }
+    setCommunities((current) => current.map((item) => item.id === community.id ? { ...item, status: nextStatus } : item));
+    setSuccess('Community "' + community.name + '" ' + (nextStatus === "active" ? "reactivated" : "deactivated") + " successfully.");
+    setUpdatingCommunityId(null);
+  }
   async function deleteCommunity(community: CommunityOption) {
     const confirmed = window.confirm(
       `Delete "${community.name}" permanently? Any chairman assignment to this community will also be removed.`
@@ -1036,11 +1055,16 @@ export default function AdminDashboard() {
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-[#102f46]">{community.name}</p>
                           <p className="mt-1 text-[11px] leading-4 text-[#71808a]">{community.local_government || "Area not set"}, {community.state || "Region not set"}, {community.country || "Country not set"}</p>
-                          <p className="mt-1 text-[10px] uppercase tracking-wide text-[#71808a]">{community.status}</p>
+                          <span className={"mt-1 inline-flex rounded-full px-2 py-1 text-[10px] font-bold uppercase " + (community.status === "active" ? "bg-[#e4f5ee] text-[#087b62]" : community.status === "pending" ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-600")}>{community.status}</span>
                         </div>
-                        <button type="button" onClick={() => void deleteCommunity(community)} disabled={deletingCommunityId === community.id} className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-red-200 px-2 py-1.5 text-[11px] font-bold text-red-700 hover:bg-red-50 disabled:opacity-50" aria-label={`Delete ${community.name}`}>
-                          <Trash2 size={13} /> {deletingCommunityId === community.id ? "Deleting..." : "Delete"}
-                        </button>
+                        <div className="flex shrink-0 flex-col gap-1.5">
+                          <button type="button" onClick={() => void toggleCommunityStatus(community)} disabled={updatingCommunityId === community.id || deletingCommunityId === community.id} className={"rounded-lg px-2.5 py-1.5 text-[11px] font-bold disabled:opacity-50 " + (community.status === "active" ? "border border-amber-200 text-amber-800 hover:bg-amber-50" : "border border-[#087b62]/25 text-[#087b62] hover:bg-[#e4f5ee]")}>
+                            {updatingCommunityId === community.id ? "Saving..." : community.status === "active" ? "Deactivate" : "Activate"}
+                          </button>
+                          <button type="button" onClick={() => void deleteCommunity(community)} disabled={deletingCommunityId === community.id || updatingCommunityId === community.id} className="inline-flex items-center justify-center gap-1 rounded-lg border border-red-200 px-2.5 py-1.5 text-[11px] font-bold text-red-700 hover:bg-red-50 disabled:opacity-50" aria-label={"Delete " + community.name}>
+                            <Trash2 size={12} /> {deletingCommunityId === community.id ? "Deleting..." : "Delete"}
+                          </button>
+                        </div>
                       </div>
                     ))}
                   </div>

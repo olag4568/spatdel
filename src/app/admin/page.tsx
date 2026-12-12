@@ -819,7 +819,8 @@ export default function AdminDashboard() {
       <nav aria-label="Admin sections" className="sticky top-[76px] z-30 border-b border-[#102f46]/10 bg-white/90 backdrop-blur-lg">
         <div className="spatdel-page-container flex gap-2 overflow-x-auto py-3 text-xs font-bold text-[#61736e]">
           <a href="#overview" className="shrink-0 rounded-full bg-[#e7f3ed] px-4 py-2 text-[#087b62]">Overview</a>
-          <a href="#chairman-applications" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Communities & chairmen</a>
+          <a href="#community-overview" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Community overview</a>
+          <a href="#chairman-applications" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Community setup</a>
           <a href="#community-moderation" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Reports</a>
           <a href="#user-management" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Users</a>
           <a href="#property-management" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Properties</a>
@@ -958,6 +959,43 @@ export default function AdminDashboard() {
             icon={<ShieldCheck size={19} />}
           />
         </div>
+
+        {/* COMMUNITY OVERVIEW */}
+        <section id="community-overview" className="mt-8 scroll-mt-36 rounded-3xl border border-[#dfe9e4] bg-white p-5 shadow-[0_10px_36px_rgba(16,47,70,0.05)] sm:p-6">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#087b62]">Community operations</p>
+              <h2 className="mt-2 text-xl font-black tracking-tight">Community overview</h2>
+              <p className="mt-1 text-sm text-[#71808a]">A quick view of the communities and chairman requests across SPATDEL.</p>
+            </div>
+            <button onClick={() => document.getElementById("chairman-applications")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="inline-flex items-center justify-center rounded-xl bg-[#102f46] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#174763]">Manage communities <ArrowLeft size={14} className="rotate-180" /></button>
+          </div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="rounded-2xl bg-[#f3f7f5] p-4"><p className="text-xs font-semibold text-[#71808a]">Total communities</p><p className="mt-2 text-3xl font-black tabular-nums text-[#102f46]">{communities.length}</p><p className="mt-1 text-xs text-[#71808a]">Created on the platform</p></div>
+            <div className="rounded-2xl bg-[#eaf6ef] p-4"><p className="text-xs font-semibold text-[#087b62]">Active communities</p><p className="mt-2 text-3xl font-black tabular-nums text-[#087b62]">{communities.filter((community) => community.status === "active").length}</p><p className="mt-1 text-xs text-[#71808a]">Available to members</p></div>
+            <div className="rounded-2xl bg-[#fff6e9] p-4"><p className="text-xs font-semibold text-[#a45b12]">Inactive / pending</p><p className="mt-2 text-3xl font-black tabular-nums text-[#a45b12]">{communities.filter((community) => community.status !== "active").length}</p><p className="mt-1 text-xs text-[#71808a]">Require admin attention</p></div>
+            <div className="rounded-2xl bg-[#f2effb] p-4"><p className="text-xs font-semibold text-[#6851a5]">Pending chairman requests</p><p className="mt-2 text-3xl font-black tabular-nums text-[#6851a5]">{chairmanApplications.filter((application) => application.status === "pending").length}</p><p className="mt-1 text-xs text-[#71808a]">Awaiting review and assignment</p></div>
+          </div>
+          <div className="mt-5 border-t border-[#e8eeeb] pt-4">
+            <div className="flex items-center justify-between gap-3"><h3 className="text-sm font-extrabold text-[#102f46]">Recently available communities</h3><span className="text-xs text-[#71808a]">{communities.filter((community) => community.status === "active").length} active</span></div>
+            {communities.filter((community) => community.status === "active").length === 0 ? (
+              <div className="mt-3 flex flex-col items-start gap-3 rounded-2xl border border-dashed border-[#cbd9d1] bg-[#f8fbf9] p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div><p className="text-sm font-bold text-[#102f46]">Your first community is waiting to be created.</p><p className="mt-1 text-xs leading-5 text-[#71808a]">Create Ijegun–Ikotun to begin setting up community membership, announcements and local activity.</p></div>
+                <button onClick={() => document.getElementById("chairman-applications")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="shrink-0 rounded-xl border border-[#087b62]/25 bg-white px-4 py-2.5 text-xs font-bold text-[#087b62] transition hover:bg-[#eaf6ef]">Create first community</button>
+              </div>
+            ) : (
+              <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                {communities.filter((community) => community.status === "active").slice(0, 6).map((community) => (
+                  <div key={community.id} className="flex min-w-0 items-start gap-3 rounded-xl border border-[#e5ece8] p-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#eaf6ef] text-[#087b62]"><Home size={17} /></span>
+                    <div className="min-w-0"><p className="truncate text-sm font-bold text-[#102f46]">{community.name}</p><p className="mt-1 truncate text-xs text-[#71808a]">{[community.local_government, community.state, community.country].filter(Boolean).join(", ")}</p></div>
+                    <span className="ml-auto shrink-0 rounded-full bg-[#eaf6ef] px-2 py-1 text-[10px] font-bold text-[#087b62]">Active</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
 
         {/* CHAIRMAN APPLICATIONS AND COMMUNITY SETUP */}
         <section id="chairman-applications" className="mt-8 scroll-mt-36 overflow-hidden rounded-3xl border border-[#dfe9e4] bg-white shadow-[0_10px_36px_rgba(16,47,70,0.05)]">

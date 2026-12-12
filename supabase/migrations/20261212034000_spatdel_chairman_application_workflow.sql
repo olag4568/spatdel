@@ -201,7 +201,7 @@ begin
 
     if application_row.community_id is not null
        and application_row.community_id <> selected_community.id then
-      raise exception 'The selected community does not match the applicant\'s requested community.';
+      raise exception 'The selected community does not match the applicant''s requested community.';
     end if;
 
     if lower(trim(coalesce(selected_community.country, ''))) <> lower(trim(coalesce(application_row.country, '')))

@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Bell, Check, CheckCheck, Home, MessageCircle, RefreshCw, ShieldCheck, Users } from "lucide-react";
+import { ArrowLeft, Bell, Check, CheckCheck, Crown, Home, MessageCircle, RefreshCw, ShieldCheck, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Notice = {
-  id: string; type: "property_review" | "new_message" | "community_announcement" | "system";
+  id: string; type: "property_review" | "new_message" | "community_announcement" | "leadership_invitation" | "system";
   title: string; body: string; href: string; read_at: string | null; created_at: string;
 };
 type Filter = "all" | "unread";
@@ -15,6 +15,7 @@ function IconFor({ type }: { type: Notice["type"] }) {
   if (type === "property_review") return <Home size={20} />;
   if (type === "new_message") return <MessageCircle size={20} />;
   if (type === "community_announcement") return <Users size={20} />;
+  if (type === "leadership_invitation") return <Crown size={20} />;
   return <ShieldCheck size={20} />;
 }
 function timeLabel(value: string) {
@@ -91,7 +92,7 @@ export default function NotificationsPage() {
 
   async function openItem(item: Notice) {
     if (!item.read_at) await markRead(item);
-    const routes = ["/my-properties", "/messages", "/community", "/community/announcements", "/account"];
+    const routes = ["/my-properties", "/messages", "/community", "/community/announcements", "/account", "/leadership-invitations", "/chairman/leadership"];
     router.push(routes.includes(item.href) ? item.href : "/account");
   }
 
